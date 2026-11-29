@@ -7,43 +7,59 @@
   <!-- Google Fonts: IBM Plex Mono (700), Space Mono -->
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Space+Mono:ital,wdth,wght@0,75..125,400;1,75..125,400&display=swap" rel="stylesheet">
 
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
+  <meta name="description" content="Portfolio Digital Archive de Yanine - Desarrollo Web I 2026">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Yanine — PORTFOLIO</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
+  <!-- Loading overlay -->
+  <div id="loading-overlay" aria-live="polite">
+    <div class="loading-content" role="status" aria-label="Cargando...">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">CARGANDO ARCHIVO...</div>
+    </div>
+  </div>
+
   <!-- =============================================================
        INTRO / HERO SECTION
        ============================================================= -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="container">
-      <h1 class="hero-title">
-        <span>PORTOFOLIO</span> <span>DIGITAL</span> <span>ARCHIVE</span>
-      </h1>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span>PORTOFOLIO</span> <span>DIGITAL</span> <span>ARCHIVE</span>
+        </h1>
 
-      <div class="hero-meta">
-        <div><span class="mint-block">Yanine</span> — Desarrollo Web I</div>
-        <div>Semestre 2026 — <span class="mint-block">[STATUS: ONLINE]</span></div>
-        <div>// [PROJECT_00] · <span class="mint-block">PORTFOLIO</span></div>
-      </div>
+        <div class="hero-meta">
+          <div><span class="mint-block">Yanine</span> — Desarrollo Web I</div>
+          <div>Semestre 2026 — <span class="mint-block">[STATUS: ONLINE]</span></div>
+          <div>// [PROJECT_00] · <span class="mint-block">PORTFOLIO</span></div>
+        </div>
 
-      <div class="nav-compact">
-        <a href="#about">ACERCA</a>
-        <span>|</span>
-        <a href="#archive">ARCHIVO</a>
-        <span>|</span>
-        <a href="#toolkit">HERRAMIENTAS</a>
-        <span>|</span>
-        <a href="#log">REGISTRO</a>
-        <span>|</span>
-        <a href="#contact">CONTACTO</a>
-      </div>
+        <nav class="nav-compact" aria-label="Navegación principal">
+          <a href="#about">ACERCA</a>
+          <span aria-hidden="true">|</span>
+          <a href="#archive">ARCHIVO</a>
+          <span aria-hidden="true">|</span>
+          <a href="#toolkit">HERRAMIENTAS</a>
+          <span aria-hidden="true">|</span>
+          <a href="#log">REGISTRO</a>
+          <span aria-hidden="true">|</span>
+          <a href="#contact">CONTACTO</a>
+        </nav>
 
-      <div style="margin-top: 2rem; color: var(--gray); font-family: var(--font-mono); font-size: 0.8rem;">
-        ← arriba | arrastrar para navegar | ESC para cerrar
+        <div class="hero-hint" aria-hidden="true">
+          ← arriba | arrastrar para navegar | ESC para cerrar
+        </div>
       </div>
     </div>
   </section>
@@ -51,7 +67,7 @@
   <!-- =============================================================
        ABOUT SECTION
        ============================================================= -->
-  <section id="about">
+  <section id="about" tabindex="-1">
     <div class="container">
       <div class="about-container">
         <div>
@@ -68,7 +84,7 @@
 
           <h3>// APRENDIZAJES CLAVE</h3>
           <p>Basado en el análisis de las 18 prácticas del semestre:</p>
-          <ul style="font-family: var(--font-mono); color: var(--gray); font-size: 0.9rem; margin-left: 1.5rem;">
+          <ul class="about-list">
             <li>Estructura básica de páginas web y formularios en HTML5</li>
             <li>Establecer estilos visuales y separar diseño de contenido</li>
             <li>Desarrollar sitios web responsivos con Bootstrap</li>
@@ -83,16 +99,16 @@
   <!-- =============================================================
        PROJECT ARCHIVE SECTION
        ============================================================= -->
-  <section id="archive">
+  <section id="archive" tabindex="-1">
     <div class="container">
       <div class="archive-header">
         <h2 class="archive-title">PROJECT ARCHIVE</h2>
-        <div class="project-counter">[COUNTER_PLACEHOLDER] PROYECTOS</div>
+        <div class="project-counter" role="status" aria-live="polite">[COUNTER_PLACEHOLDER] PROYECTOS</div>
       </div>
 
       <!-- Filtros por etapa -->
-      <div class="filters">
-        <button class="filter-btn active filter-all" data-stage="all">TODOS</button>
+      <div class="filters" role="group" aria-label="Filtrar proyectos por etapa">
+        <button class="filter-btn active filter-all" data-stage="all" aria-current="page">TODOS</button>
         <button class="filter-btn" data-stage="01 INVESTIGACIÓN">01 INVESTIGACIÓN</button>
         <button class="filter-btn" data-stage="02 HTML">02 HTML</button>
         <button class="filter-btn" data-stage="03 CSS">03 CSS</button>
@@ -101,24 +117,24 @@
         <button class="filter-btn" data-stage="06 JAVASCRIPT">06 JAVASCRIPT</button>
       </div>
 
-      <div class="separator"></div>
+      <div class="separator" role="presentation" aria-hidden="true"></div>
 
       <!-- Destacados -->
-      <h3 style="font-family: var(--font-mono); color: var(--mint); font-size: 1rem; margin-bottom: 1.5rem;">// DESTACADOS</h3>
-      <div class="destacados" style="display: flex; flex-direction: column; gap: 2rem;"></div>
+      <h3 class="section-subtitle">// DESTACADOS</h3>
+      <div class="destacados" role="list" aria-label="Proyectos destacados"></div>
 
       <!-- Tracklist -->
-      <h3 style="font-family: var(--font-mono); color: var(--mint); font-size: 1rem; margin: 3rem 0 1.5rem;">// TRACKLIST</h3>
-      <div class="tracklist"></div>
+      <h3 class="section-subtitle" style="margin-top: 3rem;">// TRACKLIST</h3>
+      <div class="tracklist" role="list" aria-label="Todos los proyectos"></div>
     </div>
   </section>
 
   <!-- =============================================================
        TOOLKIT SECTION
        ============================================================= -->
-  <section id="toolkit">
+  <section id="toolkit" tabindex="-1">
     <div class="container">
-      <h2 style="font-family: var(--font-mono); font-weight: 700; color: var(--white); font-size: 1.5rem; margin-bottom: 2rem;">// TOOLKIT</h2>
+      <h2 class="section-title">// TOOLKIT</h2>
 
       <div class="toolkit">
         <div class="toolkit-category">
@@ -150,9 +166,9 @@
   <!-- =============================================================
        LEARNING LOG SECTION
        ============================================================= -->
-  <section id="log">
+  <section id="log" tabindex="-1">
     <div class="container">
-      <h2 style="font-family: var(--font-mono); font-weight: 700; color: var(--white); font-size: 1.5rem; margin-bottom: 2rem;">// LEARNING LOG</h2>
+      <h2 class="section-title">// LEARNING LOG</h2>
 
       <div class="learning-log">
         <!-- LOG 01 -->
@@ -215,10 +231,10 @@
   <!-- =============================================================
        CONTACT / FINAL SECTION
        ============================================================= -->
-  <section id="contact">
+  <section id="contact" tabindex="-1">
     <div class="container">
       <div class="contact-section">
-        <h2 style="font-family: var(--font-mono); font-weight: 700; color: var(--white); font-size: 1.5rem; margin-bottom: 1rem;">// CONTACTO</h2>
+        <h2 class="section-title">// CONTACTO</h2>
 
         <div class="contact-info">
           <p>Email: <span class="mint-block">[POR_COMPLETAR]</span></p>
@@ -226,14 +242,14 @@
         </div>
       </div>
 
-      <div class="final-message">
+      <div class="final-message" role="status">
         END OF ARCHIVE · SYSTEM STATUS: PORTFOLIO COMPLETE
       </div>
     </div>
 
-    <footer style="text-align: center; padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(119, 119, 119, 0.2);">
-      <p style="font-family: var(--font-mono); color: var(--gray); font-size: 0.85rem;">
-        © 2026 Yanine · Desarrollo Web I · <a href="../index.html" style="color: var(--gray);">← PORTADA DEL REPOSITORIO</a>
+    <footer class="site-footer" role="contentinfo">
+      <p class="footer-text">
+        © 2026 Yanine · Desarrollo Web I · <a href="../index.html">← PORTADA DEL REPOSITORIO</a>
       </p>
     </footer>
   </section>
@@ -241,12 +257,12 @@
   <!-- =============================================================
        DETAIL OVERLAY
        ============================================================= -->
-  <div id="detail-overlay">
+  <div id="detail-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detail-title">
     <div class="detail-content"></div>
   </div>
 
   <!-- Botón volver arriba -->
-  <button id="back-top" aria-label="Volver arriba">▲</button>
+  <button id="back-top" aria-label="Volver arriba" title="Subir al inicio">▲</button>
 
   <!-- Datos de proyectos -->
   <script src="datos.js"></script>

@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
   let currentProjectId = null;
   let currentStageFilter = 'all';
   let detailOpen = false;
+  let isInitialized = false;
+  let resizeObserver;
 
   // Referencias del DOM
   const detailOverlay = document.getElementById('detail-overlay');
@@ -17,37 +19,108 @@ document.addEventListener('DOMContentLoaded', function() {
   // Inicializar
   init();
 
-  function updateCounter() {
-    if (projectCounter) {
-      projectCounter.textContent = PROYECTOS.length + ' PROYECTOS';
+  function showLoading() {
+    const loadingOverlay = document.getElementById('loading-overlay');
+    if (loadingOverlay) {
+      loadingOverlay.classList.remove('hidden');
     }
   }
 
-  function init() {
-    // Actualizar contador
-    updateCounter();
+  function hideLoading() {
+    const loadingOverlay = document.getElementById('loading-overlay');
+    if (loadingOverlay) {
+      loadingOverlay.classList.add('hidden');
+    }
+  }
 
-    // Mostrar proyectos
-    renderProjects();
+  function updateCounter() {
+    if (projectCounter) {
+      const count = PROYECTOS.length;
+      projectCounter.textContent = `${count} PROYECTOS`;
+    }
+  }
 
-    // Configurar filtros
-    setupFilters();
+  async function init() {
+    // Mostrar loading
+    showLoading();
 
-    // Configurar botón volver arriba
-    setupBackToTop();
+    // Pequeña animación de fade-in
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.5s ease';
 
-    // Manejar hash de URL
-    handleHashChange();
+    try {
+      // Actualizar contador
+      updateCounter();
 
-    // Detectar scroll para mostrar botón
-    window.addEventListener('scroll', toggleBackToTop);
+      // Mostrar proyectos
+      renderProjects();
 
-    // Cerrar con ESC
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && detailOpen) {
-        closeDetail();
-      }
-    });
+      // Configurar filtros
+      setupFilters();
+
+      // Configurar botón volver arriba
+      setupBackToTop();
+
+      // Manejar hash de URL
+      handleHashChange();
+
+      // Detectar scroll para mostrar botón
+      window.addEventListener('scroll', toggleBackToTop);
+
+      // Manejar resize para ajustar overlays
+      window.addEventListener('resize', handleResize);
+
+      // Detectar tamaño de pantalla para mobile
+      checkMobileState();
+
+      // Cerrar con ESC
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && detailOpen) {
+          e.preventDefault();
+          closeDetail();
+        }
+      });
+
+      // Lazy load para imágenes
+      setupLazyLoad();
+
+      // Touch gestures para scroll horizontal en tracklist móvil
+      setupTouchGestures();
+
+      // Ajustar altura del hero según contenido
+      adjustHeroHeight();
+
+      isInitialized = true;
+    } catch (error) {
+      console.error('Error de inicialización:', error);
+    } finally {
+      // Ocultar loading y hacer visible el contenido
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+        hideLoading();
+      }, 300);
+    }
+  }
+
+  function checkMobileState() {
+    const isMobile = window.innerWidth < 768;
+    document.body.classList.toggle('mobile-view', isMobile);
+    return isMobile;
+  }
+
+  function handleResize() {
+    // Limpiar observador anterior
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+    }
+
+    // Actualizar estado móvil
+    checkMobileState();
+
+    // Recalcular posición del botón volver arriba si está visible
+    if (backTopBtn.classList.contains('show')) {
+      // Botón ya está posicionado correctamente vía CSS
+    }
   }
 
   // ==========================================================================
@@ -74,16 +147,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const destacados = filteredProjects.filter(p => p.destacado);
     const normales = filteredProjects.filter(p => !p.destacado);
 
-    destacados.forEach(project => {
-      const card = createProjectCard(project);
-      destacadosContainer.appendChild(card);
-    });
+    // En móvil, mostrar solo destacados como tracklist principal
+    const isMobile = window.innerWidth < 480;
 
-    // Renderizar tracklist (solo proyectos no destacados)
-    normales.forEach(project => {
-      const item = createTrackItem(project);
-      tracklist.appendChild(item);
-    });
+    if (isMobile && destacados.length > 0) {
+      // En móvil, todos los proyectos en tracklist
+      filteredProjects.forEach(project => {
+        const item = createTrackItem(project);
+        tracklist.appendChild(item);
+      });
+    } else {
+      // Desktop: destacados como cards, resto en tracklist
+      destacados.forEach(project => {
+        const card = createProjectCard(project);
+        destacadosContainer.appendChild(card);
+      });
+
+      // Renderizar tracklist (solo proyectos no destacados)
+      normales.forEach(project => {
+        const item = createTrackItem(project);
+        tracklist.appendChild(item);
+      });
+    }
   }
 
   function createProjectCard(project) {
@@ -91,6 +176,8 @@ document.addEventListener('DOMContentLoaded', function() {
     card.className = 'project-card destacado';
     card.dataset.id = project.id;
     card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Ver detalles de ${project.titulo}`);
 
     card.innerHTML = `
       <div class="project-number">[${project.id}]</div>
@@ -110,6 +197,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Evento click
     card.addEventListener('click', () => openDetail(project.id));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDetail(project.id);
+      }
+    });
 
     return card;
   }
@@ -119,6 +212,8 @@ document.addEventListener('DOMContentLoaded', function() {
     item.className = 'track-item';
     item.dataset.id = project.id;
     item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `${project.titulo} - ${project.etapa}`);
 
     item.innerHTML = `
       <span class="track-number">${project.id}</span>
@@ -135,6 +230,15 @@ document.addEventListener('DOMContentLoaded', function() {
       updateActiveTrackItem(item);
     });
 
+    // Evento teclado
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDetail(project.id);
+        updateActiveTrackItem(item);
+      }
+    });
+
     return item;
   }
 
@@ -147,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (project.captura) {
       previewHtml = `<div class="preview-container">
-        <img src="${project.captura}" alt="Captura de ${project.titulo}">
+        <img src="${project.captura}" alt="Captura de ${project.titulo}" loading="lazy">
       </div>`;
     }
 
@@ -158,13 +262,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const buttons = [];
 
     if (project.demo) {
-      buttons.push(`<button class="file-btn enabled" data-type="demo">▶ VER DEMO</button>`);
+      buttons.push(`<button class="file-btn enabled" data-type="demo" aria-label="Ver demo">▶ DEMO</button>`);
     }
     if (project.codigo) {
-      buttons.push(`<button class="file-btn" data-type="codigo">> VER CÓDIGO</button>`);
+      buttons.push(`<button class="file-btn" data-type="codigo" aria-label="Ver código">> CÓDIGO</button>`);
     }
     if (project.documento) {
-      buttons.push(`<button class="file-btn" data-type="documento">> VER DOCUMENTO</button>`);
+      buttons.push(`<button class="file-btn" data-type="documento" aria-label="Ver documento">> DOCUMENTO</button>`);
     }
 
     return buttons.join('');
@@ -192,6 +296,31 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
     });
+
+    // Soporte para teclas de acceso rápido
+    document.addEventListener('keydown', function(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.contentEditable === 'true') {
+        return;
+      }
+
+      // Solo si está en el archivo
+      if (e.altKey || e.ctrlKey) {
+        const keyMap = {
+          '1': '01 INVESTIGACIÓN',
+          '2': '02 HTML',
+          '3': '03 CSS',
+          '4': '04 SITIO MULTIPÁGINA',
+          '5': '05 BOOTSTRAP',
+          '6': '06 JAVASCRIPT'
+        };
+
+        if (keyMap[e.key]) {
+          e.preventDefault();
+          const btn = document.querySelector(`.filter-btn[data-stage="${keyMap[e.key]}"]`);
+          if (btn) btn.click();
+        }
+      }
+    });
   }
 
   // ==========================================================================
@@ -208,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function() {
     detailContent.innerHTML = `
       <div class="detail-header">
         <h2 class="mint-block">${project.titulo}</h2>
-        <button id="close-detail">CERRAR</button>
+        <button id="close-detail" aria-label="Cerrar detalle">CERRAR</button>
       </div>
       <div class="detail-grid">
         <div class="preview-wrapper">
@@ -221,7 +350,9 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="detail-content">${project.objetivo}</p>
 
           <div class="detail-label">// LO QUE HICE</div>
-          <div class="detail-content">${project.queHice}</div>
+          <div class="detail-content">
+            ${project.queHice instanceof Array ? project.queHice.map(p => `<p>${p}</p>`).join('') : project.queHice}
+          </div>
 
           <div class="detail-label">// TECNOLOGÍAS //</div>
           <div class="tech-list">
@@ -235,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="detail-content">${project.aprendizajes}</p>
 
           <div class="detail-label">// ARCHIVOS</div>
-          <ul style="font-family: var(--font-mono); color: var(--gray); font-size: 0.8rem;">
+          <ul class="file-list">
             ${project.archivos.map(f => `<li>${f}</li>`).join('')}
           </ul>
 
@@ -245,8 +376,8 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
       <div class="detail-nav">
-        <button id="prev-project">‹ ANTERIOR</button>
-        <button id="next-project">SIGUIENTE ›</button>
+        <button id="prev-project" aria-label="Proyecto anterior">‹ ANTERIOR</button>
+        <button id="next-project" aria-label="Proyecto siguiente">SIGUIENTE ›</button>
       </div>
     `;
 
@@ -255,13 +386,16 @@ document.addEventListener('DOMContentLoaded', function() {
     detailOpen = true;
 
     // Enfocar close
-    detailOverlay.querySelector('#close-detail').focus();
+    detailOverlay.querySelector('#close-detail')?.focus();
 
     // Setup navegación entre proyectos
     setupProjectNavigation();
 
     // Actualizar URL
     window.history.pushState(null, '', `#proyecto-${projectId}`);
+
+    // Scroll to top del overlay
+    detailOverlay.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function closeDetail() {
@@ -271,6 +405,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Restaurar URL
     history.pushState(null, '', window.location.pathname);
+
+    // Limpiar contenido
+    if (detailContent) {
+      detailContent.innerHTML = '';
+    }
+
+    // Enfocar body
+    document.body.focus();
   }
 
   function updateActiveTrackItem(activeItem) {
@@ -301,6 +443,17 @@ document.addEventListener('DOMContentLoaded', function() {
         goToNextProject();
       });
     }
+
+    // Navegación con teclas
+    detailOverlay.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') {
+        goToPreviousProject();
+      } else if (e.key === 'ArrowRight') {
+        goToNextProject();
+      } else if (e.key === 'Escape') {
+        closeDetail();
+      }
+    });
   }
 
   function goToPreviousProject() {
@@ -328,6 +481,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     backTopBtn.addEventListener('click', function() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Tocar para navegar
+    backTopBtn.addEventListener('touchstart', function() {
+      this.style.transform = 'scale(0.95)';
+    });
+
+    backTopBtn.addEventListener('touchend', function() {
+      this.style.transform = 'scale(1)';
     });
   }
 
@@ -366,6 +528,58 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // ==========================================================================
+  // LAZY LOADING
+  // ==========================================================================
+
+  function setupLazyLoad() {
+    const images = document.querySelectorAll('img[loading="lazy"]');
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src || img.src;
+            observer.unobserve(img);
+          }
+        });
+      });
+
+      images.forEach(img => imageObserver.observe(img));
+    }
+  }
+
+  // ==========================================================================
+  // TOUCH GESTURES
+  // ==========================================================================
+
+  function setupTouchGestures() {
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipeGesture();
+    }, { passive: true });
+
+    function handleSwipeGesture() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0 && detailOpen) {
+          goToNextProject();
+        } else if (diff < 0 && detailOpen) {
+          goToPreviousProject();
+        }
+      }
+    }
+  }
+
+  // ==========================================================================
   // INTERACCIONES ADICIONALES
   // ==========================================================================
 
@@ -376,11 +590,16 @@ document.addEventListener('DOMContentLoaded', function() {
         entry.target.classList.add('fade-in');
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.15 });
 
   // Observar secciones
   document.querySelectorAll('section').forEach(section => {
     observer.observe(section);
+  });
+
+  // Observar elementos con fade-in
+  document.querySelectorAll('.project-card, .track-item, .tech-tag, .file-btn').forEach(el => {
+    observer.observe(el);
   });
 
   // Menú de navegación suave
@@ -393,4 +612,20 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   });
+
+  // Ajustar altura del hero según contenido
+  function adjustHeroHeight() {
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      const contentHeight = hero.querySelector('.hero-content')?.offsetHeight || 0;
+      const windowHeight = window.innerHeight;
+      if (contentHeight > windowHeight - 100) {
+        hero.style.minHeight = 'auto';
+      }
+    }
+  }
+
+  // Llamar al cargar y en resize
+  window.addEventListener('load', adjustHeroHeight);
+  window.addEventListener('resize', adjustHeroHeight);
 });
