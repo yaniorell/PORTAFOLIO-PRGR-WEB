@@ -38,8 +38,15 @@ body {
   line-height: 1.6;
   position: relative;
   overflow-x: hidden;
-  opacity: 0;
+  /* Visible por defecto, JS añade animación si está disponible */
+  opacity: 1;
   transition: opacity 0.3s ease;
+}
+
+/* JS deshabilitado o falla: contenido visible */
+.no-js body,
+body:not(.loaded) {
+  opacity: 1;
 }
 
 /* Cuadrícula de fondo sutil */

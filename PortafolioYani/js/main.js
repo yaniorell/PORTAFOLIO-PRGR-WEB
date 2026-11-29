@@ -44,9 +44,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mostrar loading
     showLoading();
 
-    // Pequeña animación de fade-in
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
+    // Eliminar clase no-js para activar animaciones CSS
+    document.documentElement.classList.remove('no-js');
+
+    // Pequeña animación de fade-in - usar clase CSS
+    document.body.classList.remove('loaded');
 
     try {
       // Actualizar contador
@@ -96,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } finally {
       // Ocultar loading y hacer visible el contenido
       setTimeout(() => {
-        document.body.style.opacity = '1';
+        document.body.classList.add('loaded');
         hideLoading();
       }, 300);
     }
