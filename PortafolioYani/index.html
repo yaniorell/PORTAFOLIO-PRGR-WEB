@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- PRECONNECT - Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts: IBM Plex Mono (700), Space Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Space+Mono:ital,wdth,wght@0,75..125,400;1,75..125,400&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Yanine — PORTFOLIO</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- =============================================================
+       INTRO / HERO SECTION
+       ============================================================= -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">
+        <span>PORTOFOLIO</span> <span>DIGITAL</span> <span>ARCHIVE</span>
+      </h1>
+
+      <div class="hero-meta">
+        <div><span class="mint-block">Yanine</span> — Desarrollo Web I</div>
+        <div>Semestre 2026 — <span class="mint-block">[STATUS: ONLINE]</span></div>
+        <div>// [PROJECT_00] · <span class="mint-block">PORTFOLIO</span></div>
+      </div>
+
+      <div class="nav-compact">
+        <a href="#about">ACERCA</a>
+        <span>|</span>
+        <a href="#archive">ARCHIVO</a>
+        <span>|</span>
+        <a href="#toolkit">HERRAMIENTAS</a>
+        <span>|</span>
+        <a href="#log">REGISTRO</a>
+        <span>|</span>
+        <a href="#contact">CONTACTO</a>
+      </div>
+
+      <div style="margin-top: 2rem; color: var(--gray); font-family: var(--font-mono); font-size: 0.8rem;">
+        ← arriba | arrastrar para navegar | ESC para cerrar
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       ABOUT SECTION
+       ============================================================= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-container">
+        <div>
+          <div class="about-label">// DATOS PERSONALES</div>
+          <p><span class="mint-block">Nombre:</span> Yanine</p>
+          <p><span class="mint-block">Materia:</span> Desarrollo Web I</p>
+          <p><span class="mint-block">Semestre:</span> 2026</p>
+          <p><span class="mint-block">Email:</span> [POR_COMPLETAR]</p>
+          <p><span class="mint-block">GitHub:</span> [POR_COMPLETAR]</p>
+        </div>
+        <div class="about-content">
+          <h3>// ENFOQUE</h3>
+          <p>[POR_COMPLETAR]</p>
+
+          <h3>// APRENDIZAJES CLAVE</h3>
+          <p>Basado en el análisis de las 18 prácticas del semestre:</p>
+          <ul style="font-family: var(--font-mono); color: var(--gray); font-size: 0.9rem; margin-left: 1.5rem;">
+            <li>Estructura básica de páginas web y formularios en HTML5</li>
+            <li>Establecer estilos visuales y separar diseño de contenido</li>
+            <li>Desarrollar sitios web responsivos con Bootstrap</li>
+            <li>Implementar interactividad con JavaScript</li>
+            <li>Aplicar principios de accesibilidad y experiencia de usuario</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       PROJECT ARCHIVE SECTION
+       ============================================================= -->
+  <section id="archive">
+    <div class="container">
+      <div class="archive-header">
+        <h2 class="archive-title">PROJECT ARCHIVE</h2>
+        <div class="project-counter">[COUNTER_PLACEHOLDER] PROYECTOS</div>
+      </div>
+
+      <!-- Filtros por etapa -->
+      <div class="filters">
+        <button class="filter-btn active filter-all" data-stage="all">TODOS</button>
+        <button class="filter-btn" data-stage="01 INVESTIGACIÓN">01 INVESTIGACIÓN</button>
+        <button class="filter-btn" data-stage="02 HTML">02 HTML</button>
+        <button class="filter-btn" data-stage="03 CSS">03 CSS</button>
+        <button class="filter-btn" data-stage="04 SITIO MULTIPÁGINA">04 MULTIPÁGINA</button>
+        <button class="filter-btn" data-stage="05 BOOTSTRAP">05 BOOTSTRAP</button>
+        <button class="filter-btn" data-stage="06 JAVASCRIPT">06 JAVASCRIPT</button>
+      </div>
+
+      <div class="separator"></div>
+
+      <!-- Destacados -->
+      <h3 style="font-family: var(--font-mono); color: var(--mint); font-size: 1rem; margin-bottom: 1.5rem;">// DESTACADOS</h3>
+      <div class="destacados" style="display: flex; flex-direction: column; gap: 2rem;"></div>
+
+      <!-- Tracklist -->
+      <h3 style="font-family: var(--font-mono); color: var(--mint); font-size: 1rem; margin: 3rem 0 1.5rem;">// TRACKLIST</h3>
+      <div class="tracklist"></div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       TOOLKIT SECTION
+       ============================================================= -->
+  <section id="toolkit">
+    <div class="container">
+      <h2 style="font-family: var(--font-mono); font-weight: 700; color: var(--white); font-size: 1.5rem; margin-bottom: 2rem;">// TOOLKIT</h2>
+
+      <div class="toolkit">
+        <div class="toolkit-category">
+          <div class="category-label">FRONTEND</div>
+          <div class="tech-item">HTML5</div>
+          <div class="tech-item">CSS3</div>
+          <div class="tech-item">JavaScript</div>
+          <div class="tech-item">Bootstrap 5</div>
+          <div class="tech-item">Bootstrap Icons</div>
+          <div class="tech-item">SVG</div>
+        </div>
+
+        <div class="toolkit-category">
+          <div class="category-label">TOOLS</div>
+          <div class="tech-item">PowerShell con nslookup</div>
+          <div class="tech-item">Google Fonts</div>
+          <div class="tech-item">editor de código</div>
+        </div>
+
+        <div class="toolkit-category">
+          <div class="category-label">OTHER</div>
+          <div class="tech-item">GIT [POR_CONFIRMAR]</div>
+          <div class="tech-item">GITHUB [POR_CONFIRMAR]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       LEARNING LOG SECTION
+       ============================================================= -->
+  <section id="log">
+    <div class="container">
+      <h2 style="font-family: var(--font-mono); font-weight: 700; color: var(--white); font-size: 1.5rem; margin-bottom: 2rem;">// LEARNING LOG</h2>
+
+      <div class="learning-log">
+        <!-- LOG 01 -->
+        <div class="log-entry">
+          <div class="log-stage">[LOG_01] 01 INVESTIGACIÓN</div>
+          <div class="log-content">
+            <p class="log-difficulty">DIFICULTAD: Interpretar resultados de nslookup y encontrar información sobre navegadores alternativos</p>
+            <p class="log-learn">APRENDIZAJE: Aprendí a usar la terminal para consultar información de red y entendí cómo funcionan los servidores DNS</p>
+          </div>
+        </div>
+
+        <!-- LOG 02 -->
+        <div class="log-entry">
+          <div class="log-stage">[LOG_02] 02 HTML</div>
+          <div class="log-content">
+            <p class="log-difficulty">DIFICULTAD: Escribir etiquetas correctamente y usar atributos específicos de input</p>
+            <p class="log-learn">APRENDIZAJE: Aprendí la estructura base de páginas web y los tipos de formularios nativos en HTML5</p>
+          </div>
+        </div>
+
+        <!-- LOG 03 -->
+        <div class="log-entry">
+          <div class="log-stage">[LOG_03] 03 CSS</div>
+          <div class="log-content">
+            <p class="log-difficulty">DIFICULTAD: Distinguir clases vs IDs y calcular márgenes/padding con precisión</p>
+            <p class="log-learn">APRENDIZAJE: Entendí el modelo de cajas y la separación de estilos del HTML</p>
+          </div>
+        </div>
+
+        <!-- LOG 04 -->
+        <div class="log-entry">
+          <div class="log-stage">[LOG_04] 04 SITIO MULTIPÁGINA</div>
+          <div class="log-content">
+            <p class="log-difficulty">DIFICULTAD: Mantener consistencia entre múltiples páginas y archivos CSS</p>
+            <p class="log-learn">APRENDIZAJE: Aprendí a organizar proyectos web con múltiples páginas interconectadas</p>
+          </div>
+        </div>
+
+        <!-- LOG 05 -->
+        <div class="log-entry">
+          <div class="log-stage">[LOG_05] 05 BOOTSTRAP</div>
+          <div class="log-content">
+            <p class="log-difficulty">DIFICULTAD: Configurar rutas relativas y adaptar plantillas a temáticas específicas</p>
+            <p class="log-learn">APRENDIZAJE: Aprendí a personalizar y extender componentes de Bootstrap</p>
+          </div>
+        </div>
+
+        <!-- LOG 06 -->
+        <div class="log-entry">
+          <div class="log-stage">[LOG_06] 06 JAVASCRIPT</div>
+          <div class="log-content">
+            <p class="log-difficulty">DIFICULTAD: Coordinar atributos ARIA y manipulación del DOM entre múltiples vistas</p>
+            <p class="log-learn">APRENDIZAJE: Afiancé la arquitectura de sitios interactivos con separación modular de código</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       CONTACT / FINAL SECTION
+       ============================================================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-section">
+        <h2 style="font-family: var(--font-mono); font-weight: 700; color: var(--white); font-size: 1.5rem; margin-bottom: 1rem;">// CONTACTO</h2>
+
+        <div class="contact-info">
+          <p>Email: <span class="mint-block">[POR_COMPLETAR]</span></p>
+          <p>GitHub: <span class="mint-block">[POR_COMPLETAR]</span></p>
+        </div>
+      </div>
+
+      <div class="final-message">
+        END OF ARCHIVE · SYSTEM STATUS: PORTFOLIO COMPLETE
+      </div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem 0; margin-top: 4rem; border-top: 1px solid rgba(119, 119, 119, 0.2);">
+      <p style="font-family: var(--font-mono); color: var(--gray); font-size: 0.85rem;">
+        © 2026 Yanine · Desarrollo Web I · <a href="../index.html" style="color: var(--gray);">← PORTADA DEL REPOSITORIO</a>
+      </p>
+    </footer>
+  </section>
+
+  <!-- =============================================================
+       DETAIL OVERLAY
+       ============================================================= -->
+  <div id="detail-overlay">
+    <div class="detail-content"></div>
+  </div>
+
+  <!-- Botón volver arriba -->
+  <button id="back-top" aria-label="Volver arriba">▲</button>
+
+  <!-- Datos de proyectos -->
+  <script src="datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
