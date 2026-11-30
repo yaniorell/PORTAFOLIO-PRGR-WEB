@@ -1,270 +1,248 @@
 <!DOCTYPE html>
 <html lang="es" class="no-js">
 <head>
-  <!-- PRECONNECT - Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Google Fonts: IBM Plex Mono (700), Space Mono -->
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Space+Mono:ital,wdth,wght@0,75..125,400;1,75..125,400&display=swap" rel="stylesheet">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Portfolio Digital Archive de Yanine - Desarrollo Web I 2026">
+  <meta name="theme-color" content="#0f0f12">
+  <meta name="description" content="Portafolio académico de Yanine con los 18 trabajos de Programación Web I.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Yanine — PORTFOLIO</title>
+  <title>Yanine — Portafolio · Programación Web I</title>
+
+  <!-- Favicon SVG en línea -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f0f12'/><path d='M5 9h8l2 3h12v11H5z' fill='none' stroke='%23a8e890' stroke-width='2.2' stroke-linejoin='round'/></svg>">
+
+  <!-- =============================================================
+       RECURSOS EXTERNOS (Google Fonts — reemplazar por archivos locales si es necesario)
+       ============================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Jersey+10&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+  <!-- FIN RECURSOS EXTERNOS -->
+
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-  <!-- Loading overlay -->
-  <div id="loading-overlay" aria-live="polite">
-    <div class="loading-content" role="status" aria-label="Cargando...">
-      <div class="loading-spinner"></div>
+  <!-- Pantalla de carga -->
+  <div id="loading-overlay" class="hidden" aria-hidden="true">
+    <div class="loading-content" role="status" aria-label="Cargando portafolio">
+      <div class="loading-spinner" aria-hidden="true"></div>
       <div class="loading-text">CARGANDO ARCHIVO...</div>
     </div>
   </div>
 
+  <!-- Enlace futuro de regreso a la portada principal (../index.html) — pendiente de habilitar -->
+
   <!-- =============================================================
-       INTRO / HERO SECTION
+       BARRA DE NAVEGACIÓN
        ============================================================= -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-content">
-        <h1 class="hero-title">
-          <span>PORTOFOLIO</span> <span>DIGITAL</span> <span>ARCHIVE</span>
-        </h1>
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <a href="#intro" class="navbar-brand">PORTAFOLIO.YANI</a>
 
-        <div class="hero-meta">
-          <div><span class="mint-block">Yanine</span> — Desarrollo Web I</div>
-          <div>Semestre 2026 — <span class="mint-block">[STATUS: ONLINE]</span></div>
-          <div>// [PROJECT_00] · <span class="mint-block">PORTFOLIO</span></div>
-        </div>
+      <nav id="navbar-nav" class="navbar-nav" aria-label="Navegación principal">
+        <a href="#intro">inicio</a>
+        <a href="#about">sobre mí</a>
+        <a href="#archive">archivo</a>
+        <a href="#toolkit">herramientas</a>
+        <a href="#log">bitácora</a>
+        <a href="#contact">contacto</a>
+      </nav>
 
-        <nav class="nav-compact" aria-label="Navegación principal">
-          <a href="#about">ACERCA</a>
-          <span aria-hidden="true">|</span>
-          <a href="#archive">ARCHIVO</a>
-          <span aria-hidden="true">|</span>
-          <a href="#toolkit">HERRAMIENTAS</a>
-          <span aria-hidden="true">|</span>
-          <a href="#log">REGISTRO</a>
-          <span aria-hidden="true">|</span>
-          <a href="#contact">CONTACTO</a>
-        </nav>
-
-        <div class="hero-hint" aria-hidden="true">
-          ← arriba | arrastrar para navegar | ESC para cerrar
-        </div>
+      <div class="navbar-actions">
+        <span class="online-status navbar-status" aria-hidden="true">● [ESTADO: EN LÍNEA]</span>
+        <button id="nav-toggle" type="button" class="navbar-toggle" aria-expanded="false" aria-controls="navbar-nav" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
   <!-- =============================================================
-       ABOUT SECTION
+       CONTENIDO PRINCIPAL
        ============================================================= -->
-  <section id="about" tabindex="-1">
-    <div class="container">
-      <div class="about-container">
-        <div>
-          <div class="about-label">// DATOS PERSONALES</div>
-          <p><span class="mint-block">Nombre:</span> Yanine</p>
-          <p><span class="mint-block">Materia:</span> Desarrollo Web I</p>
-          <p><span class="mint-block">Semestre:</span> 2026</p>
-          <p><span class="mint-block">Email:</span> [POR_COMPLETAR]</p>
-          <p><span class="mint-block">GitHub:</span> [POR_COMPLETAR]</p>
-        </div>
-        <div class="about-content">
-          <h3>// ENFOQUE</h3>
-          <p>[POR_COMPLETAR]</p>
+  <main class="container" role="main">
 
-          <h3>// APRENDIZAJES CLAVE</h3>
-          <p>Basado en el análisis de las 18 prácticas del semestre:</p>
-          <ul class="about-list">
-            <li>Estructura básica de páginas web y formularios en HTML5</li>
-            <li>Establecer estilos visuales y separar diseño de contenido</li>
-            <li>Desarrollar sitios web responsivos con Bootstrap</li>
-            <li>Implementar interactividad con JavaScript</li>
-            <li>Aplicar principios de accesibilidad y experiencia de usuario</li>
+    <!-- SECCIÓN INTRO / PORTADA -->
+    <section id="intro" class="hero" aria-labelledby="intro-title">
+      <div class="hero-meta-top">
+        <span>ID: PW1-2026-YNN</span>
+        <span>Programación Web I</span>
+        <span>2do Semestre</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-kicker">Portafolio de Yanine</p>
+        <h1 id="intro-title" class="archive-title">
+          <span class="glitch">PORTAFOLIO</span>
+          <span class="text-chrome">YANINE</span>
+        </h1>
+        <p class="hero-desc">
+          18 trabajos del semestre, documentados como un archivo técnico experimental.
+        </p>
+        <div class="hero-ctas">
+          <a href="#archive" class="btn btn-solid">Explorar archivo</a>
+          <a href="#about" class="btn btn-outline">Sobre mí</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-counter">
+          <span class="pixel">18</span>
+          <span class="meta">PROYECTOS</span>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <img src="img/cato3.png" alt="Cato" class="hero-photo" loading="lazy">
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue">▼ desplázate para explorar</a>
+    </section>
+
+    <!-- SECCIÓN SOBRE MÍ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-title-block reveal">
+        <h2 id="about-title"><span class="text-secondary" aria-hidden="true">&gt;</span> SOBRE MÍ</h2>
+        <p class="kicker">01 · perfil</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <div class="about-photo-wrapper">
+            <div class="about-photo-frame">
+              <img src="img/WhatsApp Image 2026-11-29 at 22.39.24.jpeg" alt="Foto de Yanine" class="about-photo" loading="lazy">
+              <div class="photo-frame-corner tl"></div>
+              <div class="photo-frame-corner tr"></div>
+              <div class="photo-frame-corner bl"></div>
+              <div class="photo-frame-corner br"></div>
+              <div class="photo-scanlines"></div>
+            </div>
+          </div>
+          <dl class="panel about-data">
+            <div class="about-dl-row">
+              <dt class="about-dt">NOMBRE</dt>
+              <dd class="about-dd">Yanine</dd>
+            </div>
+            <div class="about-dl-row">
+              <dt class="about-dt">MATERIA</dt>
+              <dd class="about-dd">Programación Web I</dd>
+            </div>
+            <div class="about-dl-row about-dl-row-last">
+              <dt class="about-dt">CARRERA</dt>
+              <dd class="about-dd">Ing. de Sistemas Informáticos</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about-learnings-col reveal" style="transition-delay: 0.2s;">
+          <p class="tag about-tag">Qué aprendí</p>
+          <ul id="about-learnings" class="about-learnings-grid" aria-label="Aprendizajes por etapa">
+            <!-- Generado por JS -->
           </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- =============================================================
-       PROJECT ARCHIVE SECTION
-       ============================================================= -->
-  <section id="archive" tabindex="-1">
-    <div class="container">
-      <div class="archive-header">
-        <h2 class="archive-title">PROJECT ARCHIVE</h2>
-        <div class="project-counter" role="status" aria-live="polite">[COUNTER_PLACEHOLDER] PROYECTOS</div>
+    <div class="separator" aria-hidden="true"></div>
+
+    <!-- SECCIÓN ARCHIVO DE PROYECTOS -->
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="section-title-block reveal">
+        <h2 id="archive-title"><span class="text-secondary" aria-hidden="true">&gt;</span> ARCHIVO DE PROYECTOS</h2>
+        <p id="archive-counter" class="kicker" aria-live="polite">02 · 18 PROYECTOS</p>
       </div>
+
+      <h3 class="reveal archive-subtitle">Destacados</h3>
+
+      <ul id="featured-projects" class="projects-featured" aria-label="Proyectos destacados">
+        <!-- Generado por JS -->
+      </ul>
+      <p id="featured-empty" class="empty-state panel hidden" aria-live="polite"></p>
 
       <!-- Filtros por etapa -->
-      <div class="filters" role="group" aria-label="Filtrar proyectos por etapa">
-        <button class="filter-btn active filter-all" data-stage="all" aria-current="page">TODOS</button>
-        <button class="filter-btn" data-stage="01 INVESTIGACIÓN">01 INVESTIGACIÓN</button>
-        <button class="filter-btn" data-stage="02 HTML">02 HTML</button>
-        <button class="filter-btn" data-stage="03 CSS">03 CSS</button>
-        <button class="filter-btn" data-stage="04 SITIO MULTIPÁGINA">04 MULTIPÁGINA</button>
-        <button class="filter-btn" data-stage="05 BOOTSTRAP">05 BOOTSTRAP</button>
-        <button class="filter-btn" data-stage="06 JAVASCRIPT">06 JAVASCRIPT</button>
+      <div class="filters reveal" role="group" aria-label="Filtrar proyectos por etapa" style="transition-delay: 0.1s;">
+        <button type="button" class="filter-btn active" data-stage="TODAS" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-stage="01 INVESTIGACIÓN" aria-pressed="false">01 INVESTIGACIÓN</button>
+        <button type="button" class="filter-btn" data-stage="02 HTML" aria-pressed="false">02 HTML</button>
+        <button type="button" class="filter-btn" data-stage="03 CSS" aria-pressed="false">03 CSS</button>
+        <button type="button" class="filter-btn" data-stage="04 SITIO MULTIPÁGINA" aria-pressed="false">04 MULTIPÁGINA</button>
+        <button type="button" class="filter-btn" data-stage="05 BOOTSTRAP" aria-pressed="false">05 BOOTSTRAP</button>
+        <button type="button" class="filter-btn" data-stage="06 JAVASCRIPT" aria-pressed="false">06 JAVASCRIPT</button>
       </div>
 
-      <div class="separator" role="presentation" aria-hidden="true"></div>
+      <h3 class="reveal archive-subtitle archive-subtitle-list">Lista de proyectos</h3>
 
-      <!-- Destacados -->
-      <h3 class="section-subtitle">// DESTACADOS</h3>
-      <div class="destacados" role="list" aria-label="Proyectos destacados"></div>
+      <ol id="tracklist" class="tracklist reveal" aria-label="Lista completa de proyectos" style="transition-delay: 0.2s;">
+        <!-- Generado por JS -->
+      </ol>
 
-      <!-- Tracklist -->
-      <h3 class="section-subtitle" style="margin-top: 3rem;">// TRACKLIST</h3>
-      <div class="tracklist" role="list" aria-label="Todos los proyectos"></div>
-    </div>
-  </section>
+      <!-- Panel de detalle -->
+      <article id="detail-panel" class="detail-panel panel hidden" aria-live="polite" aria-label="Detalle del proyecto" tabindex="-1">
+        <!-- Generado por JS al seleccionar un proyecto -->
+      </article>
+    </section>
 
-  <!-- =============================================================
-       TOOLKIT SECTION
-       ============================================================= -->
-  <section id="toolkit" tabindex="-1">
-    <div class="container">
-      <h2 class="section-title">// TOOLKIT</h2>
+    <div class="separator" aria-hidden="true"></div>
 
-      <div class="toolkit">
-        <div class="toolkit-category">
-          <div class="category-label">FRONTEND</div>
-          <div class="tech-item">HTML5</div>
-          <div class="tech-item">CSS3</div>
-          <div class="tech-item">JavaScript</div>
-          <div class="tech-item">Bootstrap 5</div>
-          <div class="tech-item">Bootstrap Icons</div>
-          <div class="tech-item">SVG</div>
-        </div>
-
-        <div class="toolkit-category">
-          <div class="category-label">TOOLS</div>
-          <div class="tech-item">PowerShell con nslookup</div>
-          <div class="tech-item">Google Fonts</div>
-          <div class="tech-item">editor de código</div>
-        </div>
-
-        <div class="toolkit-category">
-          <div class="category-label">OTHER</div>
-          <div class="tech-item">GIT [POR_CONFIRMAR]</div>
-          <div class="tech-item">GITHUB [POR_CONFIRMAR]</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============================================================
-       LEARNING LOG SECTION
-       ============================================================= -->
-  <section id="log" tabindex="-1">
-    <div class="container">
-      <h2 class="section-title">// LEARNING LOG</h2>
-
-      <div class="learning-log">
-        <!-- LOG 01 -->
-        <div class="log-entry">
-          <div class="log-stage">[LOG_01] 01 INVESTIGACIÓN</div>
-          <div class="log-content">
-            <p class="log-difficulty">DIFICULTAD: Interpretar resultados de nslookup y encontrar información sobre navegadores alternativos</p>
-            <p class="log-learn">APRENDIZAJE: Aprendí a usar la terminal para consultar información de red y entendí cómo funcionan los servidores DNS</p>
-          </div>
-        </div>
-
-        <!-- LOG 02 -->
-        <div class="log-entry">
-          <div class="log-stage">[LOG_02] 02 HTML</div>
-          <div class="log-content">
-            <p class="log-difficulty">DIFICULTAD: Escribir etiquetas correctamente y usar atributos específicos de input</p>
-            <p class="log-learn">APRENDIZAJE: Aprendí la estructura base de páginas web y los tipos de formularios nativos en HTML5</p>
-          </div>
-        </div>
-
-        <!-- LOG 03 -->
-        <div class="log-entry">
-          <div class="log-stage">[LOG_03] 03 CSS</div>
-          <div class="log-content">
-            <p class="log-difficulty">DIFICULTAD: Distinguir clases vs IDs y calcular márgenes/padding con precisión</p>
-            <p class="log-learn">APRENDIZAJE: Entendí el modelo de cajas y la separación de estilos del HTML</p>
-          </div>
-        </div>
-
-        <!-- LOG 04 -->
-        <div class="log-entry">
-          <div class="log-stage">[LOG_04] 04 SITIO MULTIPÁGINA</div>
-          <div class="log-content">
-            <p class="log-difficulty">DIFICULTAD: Mantener consistencia entre múltiples páginas y archivos CSS</p>
-            <p class="log-learn">APRENDIZAJE: Aprendí a organizar proyectos web con múltiples páginas interconectadas</p>
-          </div>
-        </div>
-
-        <!-- LOG 05 -->
-        <div class="log-entry">
-          <div class="log-stage">[LOG_05] 05 BOOTSTRAP</div>
-          <div class="log-content">
-            <p class="log-difficulty">DIFICULTAD: Configurar rutas relativas y adaptar plantillas a temáticas específicas</p>
-            <p class="log-learn">APRENDIZAJE: Aprendí a personalizar y extender componentes de Bootstrap</p>
-          </div>
-        </div>
-
-        <!-- LOG 06 -->
-        <div class="log-entry">
-          <div class="log-stage">[LOG_06] 06 JAVASCRIPT</div>
-          <div class="log-content">
-            <p class="log-difficulty">DIFICULTAD: Coordinar atributos ARIA y manipulación del DOM entre múltiples vistas</p>
-            <p class="log-learn">APRENDIZAJE: Afiancé la arquitectura de sitios interactivos con separación modular de código</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============================================================
-       CONTACT / FINAL SECTION
-       ============================================================= -->
-  <section id="contact" tabindex="-1">
-    <div class="container">
-      <div class="contact-section">
-        <h2 class="section-title">// CONTACTO</h2>
-
-        <div class="contact-info">
-          <p>Email: <span class="mint-block">[POR_COMPLETAR]</span></p>
-          <p>GitHub: <span class="mint-block">[POR_COMPLETAR]</span></p>
-        </div>
+    <!-- SECCIÓN HERRAMIENTAS -->
+    <section id="toolkit" aria-labelledby="toolkit-title">
+      <div class="section-title-block reveal">
+        <h2 id="toolkit-title"><span class="text-secondary" aria-hidden="true">&gt;</span> HERRAMIENTAS</h2>
+        <p class="kicker">03 · tecnologías</p>
       </div>
 
-      <div class="final-message" role="status">
-        END OF ARCHIVE · SYSTEM STATUS: PORTFOLIO COMPLETE
+      <div id="toolkit-grid" class="toolkit-grid">
+        <!-- Generado por JS -->
       </div>
-    </div>
+    </section>
 
-    <footer class="site-footer" role="contentinfo">
-      <p class="footer-text">
-        © 2026 Yanine · Desarrollo Web I · <a href="../index.html">← PORTADA DEL REPOSITORIO</a>
-      </p>
-    </footer>
-  </section>
+    <div class="separator" aria-hidden="true"></div>
 
-  <!-- =============================================================
-       DETAIL OVERLAY
-       ============================================================= -->
-  <div id="detail-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detail-title">
-    <div class="detail-content"></div>
-  </div>
+    <!-- SECCIÓN BITÁCORA DE APRENDIZAJE -->
+    <section id="log" aria-labelledby="log-title">
+      <div class="section-title-block reveal">
+        <h2 id="log-title"><span class="text-secondary" aria-hidden="true">&gt;</span> BITÁCORA DE APRENDIZAJE</h2>
+        <p class="kicker">04 · registros</p>
+      </div>
+
+      <div id="learning-log" class="learning-log">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+
+    <div class="separator" aria-hidden="true"></div>
+
+    <!-- SECCIÓN CONTACTO / CIERRE -->
+    <section id="contact" class="contact-section reveal" aria-labelledby="contact-title">
+      <p class="contact-kicker">05 · CONTACTO</p>
+      <h2 id="contact-title" class="contact-title">
+        <span class="glitch">FIN DEL ARCHIVO</span>
+      </h2>
+
+      <div class="contact-info">
+        <p>Correo: <a href="mailto:yaniorellcv@gmail.com" class="mint-block">yaniorellcv@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/yaniorell" target="_blank" rel="noopener noreferrer" class="mint-block">github.com/yaniorell</a></p>
+        <p class="status">ESTADO DEL SISTEMA: PORTAFOLIO COMPLETO</p>
+      </div>
+
+      <p class="contact-copyright">© 2026 Yanine · Programación Web I · PORTAFOLIO-PRGR-WEB</p>
+    </section>
+
+  </main>
 
   <!-- Botón volver arriba -->
-  <button id="back-top" aria-label="Volver arriba" title="Subir al inicio">▲</button>
+  <button id="back-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
-  <!-- Datos de proyectos -->
+  <!-- Datos de proyectos y lógica principal -->
   <script src="datos.js"></script>
   <script src="js/main.js"></script>
 </body>
