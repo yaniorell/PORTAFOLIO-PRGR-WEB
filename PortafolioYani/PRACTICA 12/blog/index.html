@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="NEXUS // Cybersecurity: blog educativo sobre redes informáticas, Linux, seguridad digital y retos CTF, adaptado de la plantilla oficial Blog de Bootstrap 5.3."
+    />
+    <meta name="author" content="Proyecto educativo basado en la plantilla Blog de Bootstrap (Mark Otto, Jacob Thornton y colaboradores de Bootstrap)." />
+    <title>NEXUS // CYBERSECURITY — Blog educativo de ciberseguridad</title>
+
+    <!-- Bootstrap 5.3.8 guardado localmente en /css y /js (sin CDN) -->
+    <link href="../css/bootstrap.min.css" rel="stylesheet" />
+    <!-- CSS propio original de la plantilla Blog -->
+    <link href="blog.css" rel="stylesheet" />
+    <!-- CSS propio del proyecto: identidad visual ciberseguridad -->
+    <link href="custom.css" rel="stylesheet" />
+
+    <style>
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sprite SVG local (reutilizado de la plantilla original de Bootstrap, sin icontecas externas) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="chevron-right" viewBox="0 0 16 16">
+        <path
+          fill-rule="evenodd"
+          d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+        ></path>
+      </symbol>
+    </svg>
+
+    <div class="container">
+      <header class="border-bottom lh-1 py-3">
+        <div class="row flex-nowrap justify-content-between align-items-center">
+          <div class="col-4 pt-1 d-none d-sm-block">
+            <span class="nx-subtitle">Knowledge · Networks · Security</span>
+          </div>
+          <div class="col-4 text-center">
+            <a class="blog-header-logo text-decoration-none" href="#inicio"
+              >NEXUS <span class="nx-accent">// CYBERSECURITY</span></a
+            >
+          </div>
+          <div class="col-4 d-flex justify-content-end align-items-center">
+            <a class="nx-category-badge" href="#acerca">Acerca del blog</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="nav-scroller py-1 mb-3 border-bottom">
+        <nav class="nav nav-underline justify-content-between">
+          <a class="nav-item nav-link active" href="#inicio">Inicio</a>
+          <a class="nav-item nav-link" href="#articulos">Artículos</a>
+          <a class="nav-item nav-link" href="#linux">Linux</a>
+          <a class="nav-item nav-link" href="#redes">Redes</a>
+          <a class="nav-item nav-link" href="#ctf">CTF</a>
+          <a class="nav-item nav-link" href="#contrasenas">Buenas prácticas</a>
+          <a class="nav-item nav-link" href="#acerca">Acerca del blog</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- Presentación / Hero -->
+      <section id="inicio" class="nx-hero p-4 p-md-5 mb-4 rounded">
+        <div class="row align-items-center position-relative">
+          <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">EXPLORE THE DIGITAL FRONTIER</h1>
+            <p class="lead mb-2">Explora el mundo de la ciberseguridad</p>
+            <p class="lead" style="font-size: 1.05rem">
+              Un espacio para aprender sobre redes, sistemas operativos,
+              seguridad digital y desafíos prácticos. Conocimiento técnico
+              explicado paso a paso, desde los fundamentos hasta los
+              laboratorios educativos.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a class="btn btn-nx-primary px-4" href="#articulos"
+                >Explorar artículos</a
+              >
+              <a class="btn btn-nx-outline px-4" href="#ctf"
+                >Descubrir laboratorios</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-5 mt-4 mt-lg-0">
+            <img
+              src="../images/CYBER2.jpg"
+              alt="Primer plano de un circuito electrónico, usado como imagen de portada del blog de ciberseguridad"
+              width="1280"
+              height="960"
+              class="nx-thumb rounded w-100"
+              style="height: 220px"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Artículos destacados (teaser de 2 artículos) -->
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <div
+            class="nx-card row g-0 rounded overflow-hidden flex-md-row mb-4 h-md-250 position-relative"
+          >
+            <div class="col p-4 d-flex flex-column position-static">
+              <strong class="nx-eyebrow mb-2">Fundamentos</strong>
+              <h3 class="mb-0 h4">
+                Introducción a la ciberseguridad y a las vulnerabilidades web
+              </h3>
+              <div class="nx-meta mb-1">Actualizado: 15 oct. 2026 · 7 min de lectura</div>
+              <p class="mb-auto">
+                Conceptos esenciales de ciberseguridad y un repaso a los
+                riesgos más comunes en aplicaciones web, según el estándar de
+                referencia de OWASP.
+              </p>
+              <a href="#fundamentos" class="icon-link gap-1 nx-readmore stretched-link">
+                Leer artículo
+                <svg class="bi" aria-hidden="true">
+                  <use xlink:href="#chevron-right"></use>
+                </svg>
+              </a>
+            </div>
+            <div class="col-auto d-none d-lg-flex">
+              <img
+                src="../images/seguridad-web.png"
+                alt="Ilustración de un candado superpuesto sobre un patrón de circuito, representando la seguridad informática"
+                width="1400"
+                height="788"
+                class="nx-thumb"
+                style="width: 160px; height: 100%"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div
+            class="nx-card row g-0 rounded overflow-hidden flex-md-row mb-4 h-md-250 position-relative"
+          >
+            <div class="col p-4 d-flex flex-column position-static">
+              <strong class="nx-eyebrow mb-2">Linux</strong>
+              <h3 class="mb-0 h4">
+                Linux para principiantes: comandos esenciales
+              </h3>
+              <div class="nx-meta mb-1">Actualizado: 15 oct. 2026 · 6 min de lectura</div>
+              <p class="mb-auto">
+                Una introducción práctica a la terminal de Linux: navegación
+                de archivos, permisos y los comandos que todo estudiante de
+                ciberseguridad debería conocer.
+              </p>
+              <a href="#linux" class="icon-link gap-1 nx-readmore stretched-link">
+                Leer artículo
+                <svg class="bi" aria-hidden="true">
+                  <use xlink:href="#chevron-right"></use>
+                </svg>
+              </a>
+            </div>
+            <div class="col-auto d-none d-lg-flex">
+              <img
+                src="../images/terminal-linux.png"
+                alt="Terminal de Linux (LXTerminal) mostrando información del sistema con el comando neofetch"
+                width="654"
+                height="493"
+                class="nx-thumb"
+                style="width: 160px; height: 100%"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorías -->
+      <section id="categorias" class="mb-5">
+        <h3 class="pb-3 mb-3 border-bottom">Categorías</h3>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="nx-category-badge" href="#linux">Linux y sistemas operativos</a>
+          <a class="nx-category-badge" href="#redes">Redes informáticas</a>
+          <a class="nx-category-badge" href="#fundamentos">Seguridad web</a>
+          <a class="nx-category-badge" href="#fundamentos">Fundamentos de ciberseguridad</a>
+          <a class="nx-category-badge" href="#ctf">CTF y laboratorios</a>
+          <a class="nx-category-badge" href="#wireshark">Herramientas de análisis</a>
+          <a class="nx-category-badge" href="#contrasenas">Privacidad y protección digital</a>
+        </div>
+      </section>
+
+      <div class="row g-5">
+        <div class="col-md-8">
+          <h3 id="articulos" class="pb-4 mb-4 border-bottom">Artículos</h3>
+
+          <article class="blog-post" id="linux">
+            <strong class="nx-eyebrow">Linux y sistemas operativos</strong>
+            <h2 class="display-6 mb-1 mt-2">
+              Linux para principiantes: comandos esenciales para la terminal
+            </h2>
+            <p class="blog-post-meta">Actualizado: 15 de octubre de 2026 · Lectura: 6 min</p>
+            <p>
+              Linux es un sistema operativo de código abierto, muy utilizado
+              en servidores, herramientas de seguridad y distribuciones
+              orientadas a ciberseguridad. Aprender a moverse por su terminal
+              es uno de los primeros pasos para cualquier persona que quiera
+              iniciarse en redes o seguridad informática.
+            </p>
+            <p>Algunos comandos básicos para navegar por el sistema de archivos:</p>
+            <pre><code>pwd        # muestra la carpeta actual
+ls -la     # lista archivos, incluidos los ocultos, con detalle
+cd ruta/   # cambia de directorio
+mkdir nombre   # crea una carpeta
+man ls     # abre el manual de un comando</code></pre>
+            <p>
+              El comando <code>man</code> (de "manual") es especialmente
+              útil: casi cualquier programa de Linux incluye su propia página
+              de ayuda, a la que se accede escribiendo <code>man</code>
+              seguido del nombre del comando.
+            </p>
+            <p>
+              Comprender permisos de archivos (<code>chmod</code>,
+              <code>chown</code>) y la diferencia entre un usuario normal y el
+              superusuario (<code>sudo</code>) es igualmente importante: la
+              mayoría de las herramientas de análisis de redes y de los
+              laboratorios de CTF se ejecutan desde la terminal.
+            </p>
+          </article>
+
+          <hr class="nx-divider" />
+
+          <article class="blog-post" id="redes">
+            <strong class="nx-eyebrow">Redes informáticas</strong>
+            <h2 class="display-6 mb-1 mt-2">
+              ¿Qué es una dirección IP y cómo funciona una red?
+            </h2>
+            <p class="blog-post-meta">Actualizado: 15 de octubre de 2026 · Lectura: 7 min</p>
+            <figure class="mb-3" style="max-width: 420px">
+              <img
+                src="../images/topologia-red.svg"
+                alt="Diagrama con varias topologías de red: bus, anillo, estrella, malla y árbol"
+                width="508"
+                height="249"
+                class="nx-thumb rounded w-100"
+                style="background-color: #fff; padding: 0.5rem"
+              />
+              <figcaption class="nx-figcaption">Topologías de red más comunes.</figcaption>
+            </figure>
+            <p>
+              Una dirección IP (Internet Protocol) es un identificador
+              numérico que se asigna a cada dispositivo conectado a una red
+              para que pueda enviar y recibir datos. En las redes más
+              comunes todavía se usa IPv4 (por ejemplo,
+              <code>192.168.1.10</code>), aunque cada vez hay más
+              adopción de IPv6, su sucesor con un espacio de direcciones
+              mucho mayor.
+            </p>
+            <p>
+              Para entender cómo viajan los datos por una red, es útil
+              conocer dos modelos de referencia:
+            </p>
+            <ul>
+              <li>
+                <strong>Modelo OSI:</strong> divide la comunicación en 7
+                capas (física, enlace de datos, red, transporte, sesión,
+                presentación y aplicación). Es un modelo teórico que ayuda a
+                entender en qué nivel ocurre cada problema de red.
+              </li>
+              <li>
+                <strong>Modelo TCP/IP:</strong> es el modelo que realmente
+                usa Internet, con 4 capas (acceso a la red, internet,
+                transporte y aplicación). Es una versión más práctica y
+                simplificada del modelo OSI.
+              </li>
+            </ul>
+            <p>
+              Dentro de la capa de transporte conviven dos protocolos con
+              propósitos distintos: <strong>TCP</strong> (orientado a
+              conexión, garantiza la entrega y el orden de los datos; se usa,
+              por ejemplo, para cargar páginas web) y <strong>UDP</strong>
+              (sin conexión, más rápido pero sin garantía de entrega; se usa
+              en videollamadas o streaming, donde la velocidad importa más
+              que la entrega perfecta de cada paquete).
+            </p>
+            <p>
+              Otros dos protocolos clave en cualquier red son
+              <strong>DHCP</strong>, que asigna automáticamente direcciones
+              IP a los dispositivos quue se conectan, y <strong>DNS</strong>,
+              el sistema que traduce nombres de dominio fáciles de recordar
+              (como <code>ejemplo.com</code>) a la dirección IP real del
+              servidor.
+            </p>
+          </article>
+
+          <hr class="nx-divider" />
+
+          <article class="blog-post" id="fundamentos">
+            <strong class="nx-eyebrow">Fundamentos de ciberseguridad · Seguridad web</strong>
+            <h2 class="display-6 mb-1 mt-2">
+              Introducción a la ciberseguridad y a las vulnerabilidades web
+            </h2>
+            <p class="blog-post-meta">Actualizado: 15 de octubre de 2026 · Lectura: 7 min</p>
+            <p>
+              La ciberseguridad es el conjunto de prácticas, herramientas y
+              conocimientos orientados a proteger sistemas, redes y datos
+              frente a accesos no autorizados, daños o robos de información.
+              No se trata únicamente de "hackear", sino de entender cómo
+              funcionan los sistemas para poder defenderlos mejor.
+            </p>
+            <p>
+              Una vulnerabilidad es una debilidad en un sistema que podría
+              ser aprovechada para comprometer su seguridad. En el caso de
+              las aplicaciones web, la organización
+              <strong>OWASP</strong> (Open Worldwide Application Security
+              Project) mantiene el <em>OWASP Top 10</em>, el estándar de
+              referencia más reconocido sobre los riesgos de seguridad más
+              críticos en aplicaciones web, usado por desarrolladores de todo
+              el mundo como primer paso para escribir código más seguro.
+            </p>
+            <p>
+              Algunas ideas básicas que conviene interiorizar desde el
+              principio:
+            </p>
+            <ul>
+              <li>
+                La seguridad es un proceso continuo, no un estado que se
+                alcanza una sola vez.
+              </li>
+              <li>
+                La mayoría de los incidentes aprovechan errores de
+                configuración o de validación de datos, no solo fallos
+                "exóticos".
+              </li>
+              <li>
+                Practicar en entornos propios o laboratorios autorizados es
+                la forma correcta y legal de aprender ataques y defensas.
+              </li>
+            </ul>
+          </article>
+
+          <hr class="nx-divider" />
+
+          <article class="blog-post" id="ctf">
+            <strong class="nx-eyebrow">CTF y laboratorios</strong>
+            <h2 class="display-6 mb-1 mt-2">
+              Cómo empezar a resolver retos CTF de forma legal
+            </h2>
+            <p class="blog-post-meta">Actualizado: 15 de octubre de 2026 · Lectura: 5 min</p>
+            <figure class="mb-3" style="max-width: 320px">
+              <img
+                src="../images/laboratorio-ctf.jpg"
+                alt="Rack de servidores, usado aquí como referencia visual de infraestructura de cómputo típica de un laboratorio (no corresponde a un reto CTF específico)"
+                width="933"
+                height="1400"
+                class="nx-thumb rounded w-100"
+                style="height: 280px"
+              />
+              <figcaption class="nx-figcaption">
+                Infraestructura de servidores, a modo ilustrativo de un laboratorio.
+              </figcaption>
+            </figure>
+            <p>
+              Un CTF (<em>Capture The Flag</em>) es una competencia o
+              ejercicio educativo de ciberseguridad en el que se resuelven
+              retos técnicos (criptografía, análisis forense, web, redes,
+              ingeniería inversa, etc.) para encontrar una "bandera", un
+              texto que demuestra que el reto se resolvió correctamente.
+            </p>
+            <p>
+              Son una forma segura y legal de practicar habilidades de
+              ataque y defensa, porque se realizan sobre sistemas y
+              aplicaciones preparadas específicamente para ese fin, con
+              autorización explícita de los organizadores.
+            </p>
+            <p>Recomendaciones para empezar:</p>
+            <ul>
+              <li>
+                Utiliza siempre plataformas o entornos pensados para
+                practicar (máquinas virtuales, laboratorios educativos,
+                plataformas de CTF), nunca sistemas de terceros sin permiso.
+              </li>
+              <li>
+                Empieza por retos de dificultad baja centrados en un solo
+                tema (por ejemplo, solo redes o solo criptografía) antes de
+                mezclar categorías.
+              </li>
+              <li>
+                Lleva un registro de lo que aprendes: herramientas usadas,
+                comandos, razonamiento seguido. Es tan valioso como resolver
+                el reto en sí.
+              </li>
+            </ul>
+          </article>
+
+          <hr class="nx-divider" />
+
+          <article class="blog-post" id="wireshark">
+            <strong class="nx-eyebrow">Herramientas de análisis</strong>
+            <h2 class="display-6 mb-1 mt-2">
+              ¿Qué es el análisis de paquetes y para qué sirve Wireshark?
+            </h2>
+            <p class="blog-post-meta">Actualizado: 15 de octubre de 2026 · Lectura: 6 min</p>
+            <figure class="mb-3" style="max-width: 420px">
+              <img
+                src="../images/analisis-paquetes.png"
+                alt="Captura de pantalla de Wireshark 3.6 mostrando una lista de paquetes de red capturados"
+                width="1340"
+                height="839"
+                class="nx-thumb rounded w-100"
+              />
+              <figcaption class="nx-figcaption">Captura de pantalla de Wireshark 3.6.</figcaption>
+            </figure>
+            <p>
+              Cuando dos dispositivos se comunican por una red, la
+              información viaja dividida en pequeños fragmentos llamados
+              paquetes. El análisis de paquetes consiste en capturar e
+              inspeccionar ese tráfico para entender qué está ocurriendo
+              realmente en la red.
+            </p>
+            <p>
+              <strong>Wireshark</strong> es, según su propia documentación
+              oficial, un analizador de protocolos de red de código abierto
+              que permite capturar tráfico en vivo o abrir capturas
+              previamente guardadas, y examinar el contenido de cada paquete
+              con mucho detalle. Lo usan administradores de redes para
+              diagnosticar problemas, ingenieros de seguridad para investigar
+              incidentes, y estudiantes para aprender cómo funcionan los
+              protocolos por dentro.
+            </p>
+            <p>
+              Es importante aclarar que Wireshark solo "mide" lo que pasa por
+              la red: no envía paquetes ni modifica el tráfico, y no es un
+              sistema de detección de intrusos. Además, capturar tráfico que
+              no es propio o para el que no se tiene autorización puede ser
+              ilegal; su uso educativo debe limitarse a redes propias o
+              laboratorios autorizados.
+            </p>
+          </article>
+
+          <hr class="nx-divider" />
+
+          <article class="blog-post" id="contrasenas">
+            <strong class="nx-eyebrow">Privacidad y protección digital · Buenas prácticas</strong>
+            <h2 class="display-6 mb-1 mt-2">
+              Contraseñas seguras, autenticación multifactor y protección de cuentas
+            </h2>
+            <p class="blog-post-meta">Actualizado: 15 de octubre de 2026 · Lectura: 6 min</p>
+            <figure class="mb-3" style="max-width: 320px">
+              <img
+                src="../images/seguridad-web.png"
+                alt="Ilustración de un candado superpuesto sobre un patrón de circuito, representando la protección de cuentas"
+                width="1400"
+                height="788"
+                class="nx-thumb rounded w-100"
+              />
+            </figure>
+            <p>
+              La guía <strong>NIST SP 800-63B</strong> (Digital Identity
+              Guidelines), publicada por el instituto estadounidense
+              NIST, es una de las referencias más citadas sobre
+              autenticación. Según esta guía, una contraseña elegida por el
+              usuario debe tener al menos 8 caracteres, y recomienda permitir
+              contraseñas de hasta 64 caracteres, priorizando la
+              <strong>longitud</strong> por encima de reglas de
+              complejidad forzada (mayúsculas, símbolos, etc.).
+            </p>
+            <p>
+              Otras recomendaciones de esa misma guía que conviene conocer:
+            </p>
+            <ul>
+              <li>
+                No exigir el cambio periódico de contraseña "porque sí":
+                solo debería forzarse un cambio si hay evidencia real de que
+                la contraseña se vio comprometida.
+              </li>
+              <li>
+                Comparar las contraseñas elegidas contra listas de
+                contraseñas filtradas o muy comunes, para evitar que se
+                reutilicen valores ya conocidos por los atacantes.
+              </li>
+              <li>
+                Permitir el uso de gestores de contraseñas (por ejemplo,
+                habilitando "pegar" en los formularios de inicio de sesión).
+              </li>
+            </ul>
+            <p>
+              La <strong>autenticación multifactor (MFA)</strong> añade una
+              segunda prueba de identidad además de la contraseña (algo que
+              el usuario tiene, como una aplicación de códigos o una llave de
+              seguridad, o algo que es, como una huella). Activarla en el
+              correo, las redes sociales y, sobre todo, en los gestores de
+              contraseñas reduce de forma significativa el riesgo de que una
+              cuenta sea comprometida si la contraseña se filtra.
+            </p>
+          </article>
+
+          <nav class="blog-pagination d-flex gap-2" aria-label="Navegación del blog">
+            <a class="btn btn-nx-outline rounded-pill" href="#categorias">Ver categorías</a>
+            <a class="btn btn-nx-outline rounded-pill" href="#inicio">Volver arriba</a>
+          </nav>
+        </div>
+
+        <div class="col-md-4">
+          <div class="position-sticky" style="top: 2rem">
+            <div class="nx-sidebar-box p-4 mb-3">
+              <h4>Acerca de NEXUS</h4>
+              <p class="mb-0">
+                NEXUS // Cybersecurity es un proyecto educativo para
+                compartir conocimientos sobre redes, Linux y seguridad
+                digital, explicados paso a paso para quien recién empieza.
+                <a href="#acerca">Leer más</a>.
+              </p>
+            </div>
+
+            <div class="nx-sidebar-box p-4 mb-3">
+              <h4>Categorías</h4>
+              <ul class="list-unstyled mb-0">
+                <li><a href="#linux">Linux y sistemas operativos</a></li>
+                <li><a href="#redes">Redes informáticas</a></li>
+                <li><a href="#fundamentos">Fundamentos de ciberseguridad</a></li>
+                <li><a href="#ctf">CTF y laboratorios</a></li>
+                <li><a href="#wireshark">Herramientas de análisis</a></li>
+                <li><a href="#contrasenas">Privacidad y protección digital</a></li>
+              </ul>
+            </div>
+
+            <div class="nx-sidebar-box p-4 mb-3">
+              <h4>Artículos populares</h4>
+              <ul class="list-unstyled mb-0">
+                <li class="d-flex gap-3 align-items-start border-top pt-3">
+                  <img
+                    src="../images/laboratorio-ctf.jpg"
+                    alt=""
+                    width="72"
+                    height="72"
+                    class="nx-thumb rounded flex-shrink-0"
+                    style="width: 72px; height: 72px"
+                  />
+                  <div>
+                    <a class="text-decoration-none fw-semibold" href="#ctf"
+                      >Cómo empezar en CTF de forma legal</a
+                    >
+                    <div class="nx-meta">CTF y laboratorios</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 align-items-start border-top pt-3 mt-3">
+                  <img
+                    src="../images/analisis-paquetes.png"
+                    alt=""
+                    width="72"
+                    height="72"
+                    class="nx-thumb rounded flex-shrink-0"
+                    style="width: 72px; height: 72px"
+                  />
+                  <div>
+                    <a class="text-decoration-none fw-semibold" href="#wireshark"
+                      >Análisis de paquetes con Wireshark</a
+                    >
+                    <div class="nx-meta">Herramientas de análisis</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 align-items-start border-top pt-3 mt-3">
+                  <img
+                    src="../images/seguridad-web.png"
+                    alt=""
+                    width="72"
+                    height="72"
+                    class="nx-thumb rounded flex-shrink-0"
+                    style="width: 72px; height: 72px"
+                  />
+                  <div>
+                    <a class="text-decoration-none fw-semibold" href="#contrasenas"
+                      >Contraseñas seguras y MFA</a
+                    >
+                    <div class="nx-meta">Privacidad y protección digital</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="nx-sidebar-box p-4 mb-3">
+              <h4>Herramientas educativas recomendadas</h4>
+              <ul class="list-unstyled mb-0 nx-meta">
+                <li class="mb-2">Terminal de Linux — práctica diaria de comandos</li>
+                <li class="mb-2">Wireshark — análisis de tráfico de red</li>
+                <li class="mb-2">Nmap — descubrimiento de equipos en una red propia</li>
+                <li>Máquina virtual (VirtualBox/VMware) — laboratorios aislados</li>
+              </ul>
+            </div>
+
+            <div class="nx-sidebar-box p-4">
+              <h4>Fuentes de consulta</h4>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2">
+                  <a href="https://developer.mozilla.org/es/docs/Web/Security" target="_blank" rel="noopener">MDN Web Docs</a> — seguridad web
+                </li>
+                <li class="mb-2">
+                  <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP</a> — OWASP Top 10
+                </li>
+                <li class="mb-2">
+                  <a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B</a> — autenticación
+                </li>
+                <li class="mb-2">
+                  <a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener">Wireshark</a> — documentación oficial
+                </li>
+                <li class="mb-2">
+                  <a href="https://docs.kernel.org/" target="_blank" rel="noopener">Linux Kernel</a> — documentación oficial
+                </li>
+                <li>
+                  <a href="https://www.netacad.com/" target="_blank" rel="noopener">Cisco Networking Academy</a> — fundamentos de redes
+                </li>
+              </ul>
+            </div>
+
+            <div class="nx-sidebar-box p-4 mt-3">
+              <h4>Créditos de imágenes</h4>
+              <ul class="list-unstyled mb-0 nx-meta" style="font-size: 0.75rem">
+                <li class="mb-2">
+                  Portada: "Computer chips circuits boards.jpg" — Jon Sullivan,
+                  dominio público (<a href="https://commons.wikimedia.org/wiki/File:Computer_chips_circuits_boards.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)
+                </li>
+                <li class="mb-2">
+                  Terminal: "LXTerminal - Neofetch.png" — VARGUX,
+                  CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:LXTerminal_-_Neofetch.png" target="_blank" rel="noopener">Wikimedia Commons</a>)
+                </li>
+                <li class="mb-2">
+                  Topologías: "NetworkTopologies.svg" — Maksim / Malyszkz,
+                  dominio público (<a href="https://commons.wikimedia.org/wiki/File:NetworkTopologies.svg" target="_blank" rel="noopener">Wikimedia Commons</a>)
+                </li>
+                <li class="mb-2">
+                  Wireshark: "Wireshark 3.6 screenshot.png" — VulcanSphere,
+                  captura de software libre (<a href="https://commons.wikimedia.org/wiki/File:Wireshark_3.6_screenshot.png" target="_blank" rel="noopener">Wikimedia Commons</a>)
+                </li>
+                <li class="mb-2">
+                  Candado/circuito: "Cybersecurity.png" — CC0, originalmente en Pixabay
+                  (<a href="https://commons.wikimedia.org/wiki/File:Cybersecurity.png" target="_blank" rel="noopener">Wikimedia Commons</a>)
+                </li>
+                <li>
+                  Servidores: "Front of open Hopper Cray XE6 rack.jpg" — Derrick Coetzee,
+                  CC0 (<a href="https://commons.wikimedia.org/wiki/File:Front_of_open_Hopper_Cray_XE6_rack.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acerca del blog -->
+      <section id="acerca" class="nx-hero p-4 p-md-5 my-5 rounded">
+        <h3 class="mb-3">Acerca del blog</h3>
+        <p class="lead" style="font-size: 1.05rem">
+          NEXUS // Cybersecurity es un proyecto educativo creado para
+          compartir, de forma clara y accesible, conocimientos sobre redes
+          informáticas, sistemas Linux, seguridad digital y retos prácticos
+          de ciberseguridad (CTF).
+        </p>
+        <p class="mb-0">
+          Todas las prácticas y ejemplos mencionados en este blog se realizan
+          en entornos propios, máquinas virtuales o laboratorios para los que
+          existe autorización explícita. Este sitio no representa a ninguna
+          institución, empresa ni certificación: es un proyecto académico
+          de aprendizaje.
+        </p>
+      </section>
+    </main>
+
+    <footer class="nx-footer py-5">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <h5 class="text-white">NEXUS // CYBERSECURITY</h5>
+            <p class="nx-meta mb-0">
+              Blog educativo sobre redes, Linux, seguridad digital y retos
+              CTF. Adaptado a partir de la plantilla oficial "Blog" de
+              Bootstrap 5.3.
+            </p>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white">Navegación</h6>
+            <ul class="list-unstyled">
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#articulos">Artículos</a></li>
+              <li><a href="#categorias">Categorías</a></li>
+              <li><a href="#acerca">Acerca del blog</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3">
+            <h6 class="text-white">Categorías</h6>
+            <ul class="list-unstyled">
+              <li><a href="#linux">Linux</a></li>
+              <li><a href="#redes">Redes</a></li>
+              <li><a href="#ctf">CTF y laboratorios</a></li>
+              <li><a href="#contrasenas">Privacidad</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h6 class="text-white">Nota</h6>
+            <p class="nx-meta mb-0">
+              Proyecto académico con fines exclusivamente educativos.
+              Plantilla base: Blog · Bootstrap 5.3.8.
+            </p>
+          </div>
+        </div>
+        <hr class="nx-divider" />
+        <p class="text-center nx-meta mb-0">
+          © 2026 NEXUS // CYBERSECURITY. Proyecto educativo, Programación Web I.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (bundle con Popper) guardado localmente en /js -->
+    <script src="../js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

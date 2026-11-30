@@ -1,0 +1,15 @@
+h3{
+    color: rgb(247, 247, 247);
+    background-color: rgb(54, 44, 112);
+}
+#parrafo1{
+    color: blue;
+    font-family:'Courier New', Courier, monospace;
+    font-size: medium;
+    font-style: italic;
+    font-weight: bold;
+}
+span{
+    color: white;
+    background-color: brown;
+}

@@ -1,0 +1,613 @@
+/* ==========================================================================
+   PORTADA GRUPAL - DIGITAL ARCHIVE
+   Variables de color y tipografía replicadas de PortafolioYani/css/estilos.css
+   ========================================================================== */
+
+/* ==========================================================================
+   REGISTERED CUSTOM PROPERTIES (para animaciones fluidas e interrumpibles)
+   ========================================================================== */
+@property --progreso-yani {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+@property --progreso-maya {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+@property --progreso {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+@property --progreso-cta-yani {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+@property --progreso-cta-maya {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+/* ==========================================================================
+   VARIABLES CSS - COLORES (replicadas de PortafolioYani)
+   ========================================================================== */
+:root {
+  /* Colores base - Paleta oklch convertida a hex */
+  --background: #0f0f12;
+  --foreground: #f0eef7;
+  --card: #1a1a22;
+  --card-foreground: #f0eef7;
+
+  --primary: #a8e890;              /* MINT ELÉCTRICO */
+  --grosor-borde: 2px;
+  --color-borde: #fff;
+  --primary-foreground: #1a1a22;
+  --secondary: #9bb5d6;            /* VIOLETA SUAVE */
+  --secondary-foreground: #fafaff;
+  --muted: #2a2a35;
+  --muted-foreground: #a0a0b8;
+  --accent: #c8d0e8;               /* AZUL CLARO */
+  --accent-foreground: #1a1a22;
+  --destructive: #d65a4a;
+  --destructive-foreground: #fafafa;
+
+  --border: #5a5a7a8c;
+  --input: #5a5a7a8c;
+  --ring: #a8e890;
+
+  /* Efectos especiales */
+  --glow-violet: 0 0 40px -6px #9bb5d6b3;
+  --glow-mint: 0 0 28px -6px #a8e890b3;
+  --grid-line: #c8d0e812;
+  --scanline: #c8d0e814;
+  --gradient-chrome: linear-gradient(135deg, #9bb5d6, #c8d0e8 55%, #a8e890);
+
+  /* ==========================================================================
+     VARIABLES PROPIAS DE LA PORTADA - AJUSTABLES
+     ========================================================================== */
+  /* Diagonal base: posición horizontal en borde superior e inferior (0% = izquierda, 100% = derecha) */
+  --division-arriba-base: 56%;
+  --division-abajo-base: 38%;
+
+  /* Desplazamiento máximo de la diagonal cuando un lado está activo (5%) */
+  --desplazamiento-max: 5%;
+
+  /* Posición de la imagen (object-position) para que las personas no se corten */
+  --object-position-x: 50%;
+  --object-position-y: 50%;
+
+  /* Grosor de la línea divisoria */
+  --linea-grosor: 2px;
+
+  --zoom-activo: 1.06;
+  --zoom-inactivo: 0.98;
+
+  --brillo-inactivo: 0.6;
+
+  /* Escala del nombre activo */
+  --nombre-escala-activa: 1.05;
+
+  /* Curva de animación principal (suave, sin frenazo) */
+  --easing-principal: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duracion-principal: 800ms;
+  --desplazamiento-cta: 8px;
+
+  /* Retraso del CTA para que aparezca después del zoom */
+  --retraso-cta: 100ms;
+
+  /* Zona muerta alrededor de la diagonal (3%) - para JS */
+  --zona-muerta: 0.03;
+}
+
+/* Reducir movimiento: conservar solo los fundidos de color y opacidad */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-principal: 200ms;
+    --retraso-cta: 0ms;
+    --zoom-activo: 1;
+    --zoom-inactivo: 1;
+    --desplazamiento-max: 0%;
+    --desplazamiento-cta: 0px;
+    --brillo-inactivo: 1;
+    --nombre-escala-activa: 1;
+  }
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA (replicada de PortafolioYani)
+   ========================================================================== */
+:root {
+  --font-pixel: "Jersey 10", "Silkscreen", monospace;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Chakra Petch", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   RESET Y BASE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   PORTADA - CONTENEDOR PRINCIPAL
+   ========================================================================== */
+.portada {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  /* El progreso es la única fuente de movimiento y se puede interrumpir. */
+  --progreso-yani: 0;
+  --progreso-maya: 0;
+  --progreso-cta-yani: 0;
+  --progreso-cta-maya: 0;
+  transition:
+    --progreso-yani var(--duracion-principal) var(--easing-principal),
+    --progreso-maya var(--duracion-principal) var(--easing-principal),
+    --progreso-cta-yani var(--duracion-principal) var(--easing-principal) var(--retraso-cta),
+    --progreso-cta-maya var(--duracion-principal) var(--easing-principal) var(--retraso-cta);
+}
+
+/* ==========================================================================
+   CAPAS DE IMAGEN - el contenedor se recorta; la imagen interior se transforma
+   ========================================================================== */
+.portada__capas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.capa-recorte {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    calc(var(--division-arriba-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max)) 0,
+    calc(var(--division-abajo-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max)) 100%,
+    0 100%
+  );
+}
+
+.capa-recorte--maya {
+  --progreso: var(--progreso-maya);
+  clip-path: polygon(
+    calc(var(--division-arriba-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--division-abajo-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max)) 100%
+  );
+}
+
+.capa-recorte--yani {
+  --progreso: var(--progreso-yani);
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--object-position-x) var(--object-position-y);
+  will-change: auto;
+}
+
+.capa--fondo {
+  z-index: 0;
+  transform: none;
+  filter: grayscale(1) brightness(calc(1 - (1 - var(--brillo-inactivo)) * max(var(--progreso-yani), var(--progreso-maya))));
+}
+
+/* ==========================================================================
+   IMÁGENES INTERIORES: zoom, retroceso y brillo derivados del progreso
+   ========================================================================== */
+.capa-recorte--yani .capa {
+  transform-origin: bottom left;
+  transform: scale(calc(
+    1 +
+    (var(--zoom-activo) - 1) * var(--progreso) +
+    (var(--zoom-inactivo) - 1) * var(--progreso-maya)
+  ));
+  filter: grayscale(1) brightness(calc(1 - (1 - var(--brillo-inactivo)) * var(--progreso-maya)));
+}
+
+.capa-recorte--maya .capa {
+  z-index: 3;
+  transform-origin: top right;
+  transform: scale(calc(
+    1 +
+    (var(--zoom-activo) - 1) * var(--progreso-maya) +
+    (var(--zoom-inactivo) - 1) * var(--progreso-yani)
+  ));
+  filter: grayscale(1) brightness(calc(1 - (1 - var(--brillo-inactivo)) * var(--progreso-yani)));
+}
+
+.capa--color-yani,
+.capa--color-maya {
+  filter: none;
+}
+
+.capa-recorte--yani .capa--color-yani {
+  filter: none;
+  opacity: var(--progreso);
+}
+
+.capa-recorte--maya .capa--color-maya {
+  filter: none;
+  opacity: var(--progreso);
+}
+
+.portada[data-lado="yani"] .capa,
+.portada[data-lado="maya"] .capa {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   LÍNEA DIVISORIA DECORATIVA (sigue la diagonal animada)
+   ========================================================================== */
+.portada__linea {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.portada__linea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  clip-path: polygon(
+    calc(var(--division-arriba-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max) - var(--linea-grosor) / 2) 0,
+    calc(var(--division-arriba-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max) + var(--linea-grosor) / 2) 0,
+    calc(var(--division-abajo-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max) + var(--linea-grosor) / 2) 100%,
+    calc(var(--division-abajo-base) + (var(--progreso-yani) - var(--progreso-maya)) * var(--desplazamiento-max) - var(--linea-grosor) / 2) 100%
+  );
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   ZONAS CLICABLES - Hit-testing en diagonal BASE (sin animación).
+   Clip-path estático en diagonal base. NO se recorta durante animación.
+   ========================================================================== */
+.zona {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--foreground);
+  /* SIN clip-path animado - hit-testing usa diagonal base fija */
+}
+
+/* Zona Yani: lado izquierdo - clip-path diagonal BASE */
+.zona--yani {
+  --progreso: var(--progreso-yani);
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  clip-path: polygon(
+    0 0,
+    var(--division-arriba-base) 0,
+    var(--division-abajo-base) 100%,
+    0 100%
+  );
+}
+
+/* Zona Maya: lado derecho - clip-path diagonal BASE */
+.zona--maya {
+  --progreso: var(--progreso-maya);
+  justify-content: flex-start;
+  align-items: flex-end;
+  text-align: right;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  clip-path: polygon(
+    var(--division-arriba-base) 0,
+    100% 0,
+    100% 100%,
+    var(--division-abajo-base) 100%
+  );
+}
+
+/* Estados de foco para accesibilidad */
+.zona:focus-visible {
+  outline: none;
+}
+
+/* ==========================================================================
+   TEXTOS DE LA PORTADA
+   ========================================================================== */
+.zona__nombre {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  max-width: min(34vw, 100%);
+  transform-origin: left bottom;
+  transform: scale(calc(1 + (var(--nombre-escala-activa) - 1) * var(--progreso)));
+}
+
+.zona--maya .zona__nombre {
+  transform-origin: right top;
+  transform: scale(calc(1 + (var(--nombre-escala-activa) - 1) * var(--progreso)));
+}
+
+body[data-texto="contorno"] .zona__nombre,
+body[data-texto="contorno"] .zona__cta {
+  --color-borde: #fff;
+  color: transparent;
+  -webkit-text-fill-color: color-mix(in srgb, transparent calc((1 - var(--progreso)) * 100%), #fff calc(var(--progreso) * 100%));
+  -webkit-text-stroke: var(--grosor-borde) var(--color-borde);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+body[data-texto="relleno-borde"] .zona__nombre,
+body[data-texto="relleno-borde"] .zona__cta {
+  --color-borde: #000;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  -webkit-text-stroke: var(--grosor-borde) var(--color-borde);
+  paint-order: stroke fill;
+}
+
+.zona__meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+  margin-top: 0.5rem;
+  white-space: normal;
+  max-width: min(34vw, 100%);
+  --grosor-borde: 0.75px;
+  --color-borde: #fff;
+  color: #000;
+  -webkit-text-fill-color: #000;
+  -webkit-text-stroke: var(--grosor-borde) var(--color-borde);
+  paint-order: stroke fill;
+}
+
+.zona__cta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+  font-weight: 600;
+  margin-top: 1rem;
+  padding: 0.2em 0.45em;
+  position: relative;
+  display: inline-block;
+  border: 0;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(8px);
+  white-space: normal;
+  max-width: min(34vw, 100%);
+}
+
+body[data-texto="contorno"] .zona__cta,
+body[data-texto="relleno-borde"] .zona__cta {
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  -webkit-text-stroke: 0 transparent;
+  filter: none;
+}
+
+.zona__cta::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.3em;
+  left: 0;
+  height: 1px;
+  background: #fff;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.zona--yani .zona__cta::after {
+  transform: scaleX(var(--progreso-cta-yani));
+  transform-origin: left center;
+}
+
+.zona--maya .zona__cta::after {
+  transform: scaleX(var(--progreso-cta-maya));
+  transform-origin: right center;
+}
+
+.zona:focus-visible .zona__cta::after {
+  height: 2px;
+  background: #fff;
+}
+
+.portada[data-lado="yani"] .zona__cta,
+.portada[data-lado="maya"] .zona__cta {
+  will-change: transform;
+}
+
+/* CTA visible cuando su lado tiene progreso */
+.zona--yani .zona__cta {
+  opacity: var(--progreso-cta-yani);
+  transform: translateY(calc(var(--desplazamiento-cta) * (1 - var(--progreso-cta-yani))));
+}
+
+.zona--maya .zona__cta {
+  opacity: var(--progreso-cta-maya);
+  transform: translateY(calc(var(--desplazamiento-cta) * (1 - var(--progreso-cta-maya))));
+}
+
+/* ==========================================================================
+   PISTA Y PIE
+   ========================================================================== */
+.portada__pista {
+  position: absolute;
+  bottom: clamp(1rem, 3vw, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+  color: var(--muted-foreground);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: calc(0.8 * (1 - var(--progreso-yani)) * (1 - var(--progreso-maya)));
+}
+
+.portada__pie {
+  position: absolute;
+  bottom: clamp(0.5rem, 1.5vw, 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1.2vw, 0.7rem);
+  --grosor-borde: 0.75px;
+  --color-borde: #fff;
+  color: #000;
+  -webkit-text-fill-color: #000;
+  -webkit-text-stroke: var(--grosor-borde) var(--color-borde);
+  paint-order: stroke fill;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   FALLBACK SI LA IMAGEN NO CARGA
+   ========================================================================== */
+.portada--sin-imagen .portada__capas {
+  background: var(--background);
+}
+
+.portada--sin-imagen .capa {
+  display: none;
+}
+
+.portada--sin-imagen .capa-recorte {
+  display: none;
+}
+
+.portada--sin-imagen .portada__linea {
+  display: none;
+}
+
+/* ==========================================================================
+   BREAKPOINTS - AJUSTES RESPONSIVE
+   ========================================================================== */
+
+/* Tablet: 768px - 1024px */
+@media (max-width: 1024px) {
+  :root {
+    --division-arriba-base: 52%;
+    --division-abajo-base: 42%;
+    --object-position-x: 50%;
+    --object-position-y: 50%;
+  }
+}
+
+/* Móvil: <= 640px */
+@media (max-width: 640px) {
+  :root {
+    --division-arriba-base: 50%;
+    --division-abajo-base: 45%;
+    --object-position-x: 50%;
+    --object-position-y: 52%;
+    --linea-grosor: 1.5px;
+  }
+
+  .zona {
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .zona__nombre {
+    font-size: clamp(1.25rem, 6vw, 2rem);
+  }
+}
+
+/* Móvil muy estrecho: <= 480px */
+@media (max-width: 480px) {
+  :root {
+    --division-arriba-base: 48%;
+    --division-abajo-base: 48%;
+    --object-position-y: 55%;
+  }
+}
+
+/* Pantallas muy anchas: >= 1440px */
+@media (min-width: 1440px) {
+  :root {
+    --division-arriba-base: 58%;
+    --division-abajo-base: 36%;
+  }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+@media print {
+  .portada {
+    height: auto;
+    min-height: 100vh;
+  }
+  .capa--color-yani,
+  .capa--color-maya {
+    display: none;
+  }
+  .capa-recorte {
+    clip-path: none;
+  }
+  .capa--base-yani,
+  .capa--base-maya {
+    filter: grayscale(1) contrast(1.2);
+    transform: none !important;
+  }
+  .capa--fondo {
+    filter: grayscale(1) contrast(1.2);
+  }
+  .portada__linea,
+  .portada__pista,
+  .zona__cta {
+    display: none;
+  }
+  .zona {
+    position: static;
+    clip-path: none;
+    padding: 2rem;
+    page-break-inside: avoid;
+  }
+  .zona--yani {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+  .zona--maya {
+    text-align: right;
+  }
+}

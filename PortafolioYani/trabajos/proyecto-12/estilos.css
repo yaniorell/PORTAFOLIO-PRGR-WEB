@@ -1,0 +1,11 @@
+.mi-carrusel {
+    width: 700px;
+    height: 400px;
+    margin: auto;
+}
+
+.mi-carrusel img {
+    width: 80%;
+    height: 100px;
+    object-fit: cover;
+}

@@ -1,0 +1,95 @@
+#Inicio {
+    font-family: arial;
+    font-size:140px;
+    font-style:normal;
+    font-weight:bold;
+    
+
+}
+
+#SubInicio {
+    font-family: Tahoma;
+    font-size:60px;
+    font-style:normal;
+    font-weight:normal;
+  
+}
+#Frase1 {
+    font-family: Verdana;
+    font-size:15px;
+    font-style:normal;
+    font-weight:normal;
+   
+
+}
+#Inicio, #Subinicio, #Frase1{
+    margin: 1px;
+}
+
+
+.catalogo {
+    display: flex;
+    gap: 90px;
+    flex-wrap: wrap;
+}
+.producto{
+    text-align: center;
+    width: 200px;
+}
+.producto p{
+    text-align:justify;
+    font-family: arial;
+}
+
+.producto img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+
+}
+
+.producto #NombrePr{
+    font-family: "Lucida Console";
+    color:aliceblue;
+    font-size:20px;
+    font-style:normal;
+    font-weight:normal;
+    background-color:rgb(74, 117, 163);
+    text-align: center;
+    padding: 10px 0;
+
+}
+nav{
+    display: flex;
+    justify-content: space-around;
+}
+
+table{
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+}
+
+th,td {
+    border: 1px solid #999;
+    padding: 12px;
+    text-align: center;
+}
+th{
+    background-color: #333;
+    color: white;
+}
+body{
+    padding: 30px;
+}
+#atajos{
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+}
+#atajos a{
+    
+    background-color: #333;
+    color: white;
+}
+
