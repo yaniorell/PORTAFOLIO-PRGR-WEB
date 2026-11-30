@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset = UTF-8>
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <link rel="stylesheet" href="css/estilo.css">
+        <title>TechZone</title>
+    </head>
+
+    <body>
+        <h1 id = "Inicio">TechZone</h1>
+        <h2 id="SubInicio">Bienvenidos!</h2>
+   
+        <p id="Frase1">En TechZone encontrarás diferentes productos tecnológicos y accesorios. Explora nuestras categorías, conoce nuestros productos y contáctanos para obtener más información.
+        </p>
+       
+        <nav>
+            <table id ="atajos">
+                <tr>
+                    <th>
+                        <a href = "#inicio">Inicio</a>
+                    </th>
+                    <th>
+                        <a href = "#productos">Productos</a>
+                    </th>
+                    <th>
+                        <a href = "#lenguajes">Lenguajes</a>
+                    </th>
+                    <th>
+                        <a href = "#contactos">Contactos</a>
+                    </th>
+                </tr>
+            </table>
+            
+        </nav>
+        <ul id = "lenguajes">
+            <li>Python</li>
+            <li>Java</li>
+            <li>C++</li>
+            <li>C#</li>
+            <li>PHP</li>
+        </ul>
+        <h2>Pasos para realizar una compra:</h2> 
+        <ol>
+            <li>Seleccionar producto.</li> 
+            <li>Agregar al carrito. </li>
+            <li>Completar formulario.</li>
+            <li>Confirmar pedido.</li>
+            <li> Realizar pago</li>
+
+        </ol>
+        <div class="catalogo" id = "productos">
+            <div class="producto"> 
+                <img src = "img/celu.jpg" alt = "Producto 1">
+                <p id="NombrePr">Celular</p>
+                <p>Dispositivo moderno y práctico para comunicarse, navegar por Internet, tomar fotografías y utilizar diferentes aplicaciones en el día a día.</p>
+                <a href = "celular.html">Ver más información</a>
+            </div>
+            <div class ="producto">
+                <img src = "img/monitor.webp" alt = "Producto 2">
+                <p id="NombrePr">Monitor</p>
+                <p>Monitor de alta calidad ideal para estudiar, trabajar y disfrutar de contenido multimedia. Ofrece una imagen clara y una experiencia visual cómoda.</p>
+                <a href = "monitor.html">Ver más informción</a>
+            </div>
+            <div class="producto">
+                <img src = "img/play.webp" alt = "Producto 3">
+                <p id="NombrePr">Playstation</p>
+                <p>Consola de videojuegos diseñada para disfrutar de una gran variedad de juegos y entretenimiento. Ideal para quienes buscan diversión y una experiencia de juego inmersiva.</p>
+                <a href = "playstation.html">Ver más información</a>
+            </div>
+            <div class ="producto">
+                <img src = "img/audifonos.webp" alt = "Producto 4">
+                <p id="NombrePr">Audífonos</p>
+                <p>Audífonos diseñados para disfrutar de música, videos y videojuegos con un sonido claro y cómodo. Ideales para el entretenimiento y el uso diario.</p>
+                <a href = "audifonos.html">Ver más información</a>
+            </div>
+
+        </div>
+
+        <section id = "contacto">
+            <h2>Contáctanos</h2>
+            <label for = "nombre">Nombre:</label> <br>
+            <input type ="text" id = "nombre" name = "nombre"><br>
+            <label for = "correo">Correo:</label><br>
+            <input type = "email" id = "correo" name = "correo"><br>
+            <label for = "contraseña">Contraseña</label><br>
+            <input type = "password" id = "contraseña" name = "contraseña"><br>
+            <label for = "edad">Edad:</label><br>
+            <input type = "number" id = "edad" name = "edad"><br>
+            <label for = "producto">Seleccione el producto:</label><br>
+            <label>
+                <input type = "checkbox" id = "producto" value = "Monitor">
+                Monitor
+            </label> <br>
+            <label>
+                <input type = "checkbox" id = "producto" value = "Playstation">
+                PlayStation
+            </label><br>
+            <label>
+                <input type = "checkbox" id = "producto" value = "Audifonos">
+                Audífonos
+            </label><br>
+            <label>
+                <input type = "checkbox" id = "producto" value = "Celular">
+                Celular
+            </label><br>
+        </section>
+      
+      
+    </body>
+    
+
+
+</html>

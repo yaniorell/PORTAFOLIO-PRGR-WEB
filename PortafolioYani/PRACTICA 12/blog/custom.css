@@ -1,0 +1,318 @@
+/* ==========================================================================
+   NEXUS // CYBERSECURITY
+   Estilos personalizados sobre la plantilla oficial "Blog" de Bootstrap 5.3.8
+   Este archivo se carga DESPUES de bootstrap.min.css y blog.css.
+   No modifica esos archivos: solo sobrescribe variables y añade la
+   identidad visual (paleta oscura + acentos neón) pedida para el proyecto.
+   ========================================================================== */
+
+:root,
+[data-bs-theme="dark"] {
+  /* Paleta del proyecto (ver enunciado U3) */
+  --nx-negro-absoluto: #000000;
+  --nx-negro-carbon: #0a0a0a;
+  --nx-gris-oscuro: #111111;
+  --nx-verde-neon: #39ff14;
+  --nx-verde-ovni: #7fff00;
+  --nx-lima-electrico: #ccff00;
+  --nx-gris-claro: #d1d5db;
+  --nx-blanco: #ffffff;
+
+  /* Sobrescritura de variables de Bootstrap para el modo oscuro */
+  --bs-body-bg: var(--nx-negro-absoluto);
+  --bs-body-color: var(--nx-gris-claro);
+  --bs-emphasis-color: var(--nx-blanco);
+  --bs-secondary-color: var(--nx-gris-claro);
+  --bs-border-color: #1f2a1f;
+  --bs-border-color-translucent: rgba(57, 255, 20, 0.18);
+  --bs-tertiary-bg: var(--nx-gris-oscuro);
+  --bs-secondary-bg: var(--nx-negro-carbon);
+  --bs-link-color: var(--nx-verde-neon);
+  --bs-link-hover-color: var(--nx-verde-ovni);
+  --bs-link-color-rgb: 57, 255, 20;
+  --bs-link-hover-color-rgb: 127, 255, 0;
+  --bs-code-color: var(--nx-lima-electrico);
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--nx-negro-absoluto);
+  background-image: linear-gradient(
+      rgba(57, 255, 20, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6, .blog-header-logo {
+  color: var(--nx-blanco);
+}
+
+.blog-header-logo {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 1.7rem;
+}
+
+.blog-header-logo .nx-accent {
+  color: var(--nx-verde-neon);
+}
+
+.nx-subtitle {
+  color: var(--nx-gris-claro);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+a {
+  transition: color 0.2s ease-in-out;
+}
+
+/* ---------- Navegación ---------- */
+.nav-scroller {
+  border-color: rgba(57, 255, 20, 0.15) !important;
+}
+
+.nav-underline .nav-link {
+  color: var(--nx-gris-claro);
+}
+
+.nav-underline .nav-link:hover,
+.nav-underline .nav-link:focus {
+  color: var(--nx-verde-ovni);
+}
+
+.nav-underline .nav-link.active {
+  color: var(--nx-verde-neon);
+  font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+.btn-nx-primary {
+  --bs-btn-color: var(--nx-negro-absoluto);
+  --bs-btn-bg: var(--nx-verde-neon);
+  --bs-btn-border-color: var(--nx-verde-neon);
+  --bs-btn-hover-color: var(--nx-negro-absoluto);
+  --bs-btn-hover-bg: var(--nx-verde-ovni);
+  --bs-btn-hover-border-color: var(--nx-verde-ovni);
+  --bs-btn-active-bg: var(--nx-lima-electrico);
+  --bs-btn-active-border-color: var(--nx-lima-electrico);
+  --bs-btn-font-weight: 600;
+  box-shadow: 0 0 0 rgba(57, 255, 20, 0);
+  transition: box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.btn-nx-primary:hover {
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.55);
+}
+
+.btn-nx-outline {
+  --bs-btn-color: var(--nx-verde-neon);
+  --bs-btn-border-color: #1f5c13;
+  --bs-btn-hover-color: var(--nx-negro-absoluto);
+  --bs-btn-hover-bg: var(--nx-verde-neon);
+  --bs-btn-hover-border-color: var(--nx-verde-neon);
+  --bs-btn-active-bg: var(--nx-verde-ovni);
+  --bs-btn-active-border-color: var(--nx-verde-ovni);
+  transition: box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.btn-nx-outline:hover {
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.35);
+}
+
+/* ---------- Bloque destacado (hero) ---------- */
+.nx-hero {
+  background-color: var(--nx-negro-carbon);
+  border: 1px solid rgba(57, 255, 20, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.nx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(57, 255, 20, 0.08),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.nx-hero h1 {
+  text-shadow: 0 0 18px rgba(57, 255, 20, 0.25);
+}
+
+.nx-hero .lead {
+  color: var(--nx-gris-claro);
+}
+
+/* ---------- Tarjetas (artículos y categorías) ---------- */
+.nx-card {
+  background-color: var(--nx-gris-oscuro);
+  border: 1px solid rgba(57, 255, 20, 0.12);
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
+    transform 0.2s ease-in-out;
+}
+
+.nx-card:hover {
+  border-color: rgba(57, 255, 20, 0.45);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.18);
+  transform: translateY(-2px);
+}
+
+.nx-eyebrow {
+  color: var(--nx-lima-electrico) !important;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.nx-meta {
+  color: var(--nx-gris-claro);
+  font-size: 0.85rem;
+}
+
+.icon-link.nx-readmore {
+  color: var(--nx-verde-neon);
+  font-weight: 600;
+}
+
+.icon-link.nx-readmore:hover {
+  color: var(--nx-verde-ovni);
+}
+
+/* Placeholder de imagen (mientras no se incorpora la foto real) */
+.nx-img-placeholder {
+  background-color: var(--nx-negro-carbon);
+  border: 1px dashed rgba(57, 255, 20, 0.35);
+  color: var(--nx-gris-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  padding: 0.5rem;
+}
+
+/* Miniaturas e imágenes locales reales */
+.nx-thumb {
+  object-fit: cover;
+  border: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.nx-figcaption {
+  color: var(--nx-gris-claro);
+  font-size: 0.78rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Categorías ---------- */
+.nx-category-badge {
+  display: inline-block;
+  background-color: var(--nx-negro-carbon);
+  border: 1px solid rgba(57, 255, 20, 0.3);
+  color: var(--nx-verde-neon);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.nx-category-badge:hover {
+  background-color: var(--nx-verde-neon);
+  color: var(--nx-negro-absoluto);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.4);
+}
+
+/* ---------- Divisores tipo "circuito" ---------- */
+.nx-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(57, 255, 20, 0.5),
+    transparent
+  );
+  margin: 2.5rem 0;
+}
+
+/* ---------- Artículos ---------- */
+.blog-post-meta {
+  color: var(--nx-gris-claro) !important;
+}
+
+.blog-post h2 a,
+.blog-post h2 {
+  color: var(--nx-blanco);
+}
+
+.blog-post code {
+  background-color: var(--nx-negro-carbon);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+}
+
+.blog-post pre {
+  background-color: var(--nx-negro-carbon);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  border-radius: 6px;
+  padding: 0.9rem;
+  color: var(--nx-lima-electrico);
+}
+
+/* ---------- Sidebar ---------- */
+.nx-sidebar-box {
+  background-color: var(--nx-gris-oscuro);
+  border: 1px solid rgba(57, 255, 20, 0.12);
+  border-radius: 0.5rem;
+}
+
+.nx-sidebar-box h4 {
+  font-style: normal;
+  font-size: 1.05rem;
+  color: var(--nx-verde-neon);
+  border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Footer ---------- */
+footer.nx-footer {
+  background-color: var(--nx-negro-carbon);
+  border-top: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+footer.nx-footer a {
+  color: var(--nx-gris-claro);
+  text-decoration: none;
+}
+
+footer.nx-footer a:hover {
+  color: var(--nx-verde-neon);
+}
+
+/* ---------- Accesibilidad: foco visible ---------- */
+a:focus-visible,
+button:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--nx-verde-neon);
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive: evitar overflow horizontal ---------- */
+img, svg {
+  max-width: 100%;
+  height: auto;
+}

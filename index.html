@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio grupal de Yanine Orellana y Maya von Vacano — Programación Web I, 2.º semestre">
+  <meta name="theme-color" content="#0f0f12">
+  <title>PORTAFOLIO GRUPAL · PROGRAMACIÓN WEB I</title>
+
+  <!-- =============================================================
+       RECURSOS EXTERNOS (Google Fonts)
+       ============================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+  <!-- FIN RECURSOS EXTERNOS -->
+
+  <link rel="stylesheet" href="css/portada.css">
+</head>
+<body data-texto="contorno">
+
+  <main class="portada" role="main" aria-label="Portada del portafolio grupal">
+    <!-- Zona de Yani (izquierda/inferior de la diagonal) -->
+    <a href="PortafolioYani/index.html" class="zona zona--yani" tabindex="0" aria-label="Ver portafolio de Yanine Orellana — Programación Web I · 2.º semestre">
+      <span class="zona__nombre">YANINE ORELLANA</span>
+      <span class="zona__meta">Programación Web I · 2.º semestre</span>
+      <span class="zona__cta">> VER PORTAFOLIO</span>
+    </a>
+
+    <!-- Zona de Maya (derecha/superior de la diagonal) -->
+    <a href="PortafolioMaya/index.html" class="zona zona--maya" tabindex="0" aria-label="Ver portafolio de Maya von Vacano — Programación Web I · 2.º semestre">
+      <span class="zona__nombre">MAYA VON VACANO</span>
+      <span class="zona__meta">Programación Web I · 2.º semestre</span>
+      <span class="zona__cta">> VER PORTAFOLIO</span>
+    </a>
+
+    <!-- El recorte queda fijo en el contenedor; las imágenes interiores se transforman. -->
+    <div class="portada__capas" aria-hidden="true">
+      <img class="capa capa--fondo" src="img/yaniYmaya.jpeg" alt="" decoding="async" loading="eager">
+      <div class="capa-recorte capa-recorte--yani">
+        <img class="capa capa--base-yani" src="img/yaniYmaya.jpeg" alt="" decoding="async" loading="eager">
+        <img class="capa capa--color-yani" src="img/yaniYmaya.jpeg" alt="" decoding="async" loading="eager">
+      </div>
+      <div class="capa-recorte capa-recorte--maya">
+        <img class="capa capa--base-maya" src="img/yaniYmaya.jpeg" alt="" decoding="async" loading="eager">
+        <img class="capa capa--color-maya" src="img/yaniYmaya.jpeg" alt="" decoding="async" loading="eager">
+      </div>
+    </div>
+
+    <!-- Línea divisoria decorativa sobre la diagonal (animada) -->
+    <div class="portada__linea" aria-hidden="true"></div>
+
+    <!-- Pista de interacción -->
+    <p class="portada__pista">Pasa el cursor sobre cada una para conocerlas</p>
+
+    <!-- Pie -->
+    <footer class="portada__pie">PORTAFOLIO GRUPAL · PROGRAMACIÓN WEB I — Repositorio: PORTAFOLIO-PRGR-WEB</footer>
+  </main>
+
+  <script src="js/portada.js"></script>
+</body>
+</html>

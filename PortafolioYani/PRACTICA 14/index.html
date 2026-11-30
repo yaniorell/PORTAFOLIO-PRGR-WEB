@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café: del grano a la taza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero" id="hero">
+    <h1>El mismo grano, cinco tostados distintos</h1>
+    <p class="hero-sub">Elige un nivel de tueste y mira cómo cambia el café.</p>
+
+    <div class="roast-picker" role="tablist" aria-label="Nivel de tueste">
+      <button role="tab" class="roast-btn" data-roast="0" aria-selected="true">Verde</button>
+      <button role="tab" class="roast-btn" data-roast="1" aria-selected="false">Claro</button>
+      <button role="tab" class="roast-btn" data-roast="2" aria-selected="false">Medio</button>
+      <button role="tab" class="roast-btn" data-roast="3" aria-selected="false">Oscuro</button>
+      <button role="tab" class="roast-btn" data-roast="4" aria-selected="false">Muy oscuro</button>
+    </div>
+
+    <div class="roast-detail" aria-live="polite">
+      <div class="bean" id="bean" aria-hidden="true"></div>
+      <div>
+        <h2 id="roast-name"></h2>
+        <p class="temp" id="roast-temp"></p>
+        <p id="roast-text"></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="tipos">
+      <h2>Tipos de café</h2>
+      <p class="lead">Casi todo el café del mundo viene de cuatro especies. Cambia de pestaña para compararlas.</p>
+
+      <div class="tabs" role="tablist" aria-label="Especies de café">
+        <button role="tab" class="tab" data-type="arabica" aria-selected="true">Arábica</button>
+        <button role="tab" class="tab" data-type="robusta" aria-selected="false">Robusta</button>
+        <button role="tab" class="tab" data-type="liberica" aria-selected="false">Libérica</button>
+        <button role="tab" class="tab" data-type="excelsa" aria-selected="false">Excelsa</button>
+      </div>
+
+      <div class="type-panel" id="type-panel" role="tabpanel"></div>
+    </section>
+
+    <section class="section" id="historia">
+      <h2>Historia</h2>
+      <p class="lead">Del altiplano etíope a todos los rincones del planeta.</p>
+
+      <ol class="timeline">
+        <li>
+          <span class="year">Siglo IX</span>
+          <p>Según la leyenda, un pastor llamado Kaldi nota que sus cabras se animan al comer los frutos rojos de un arbusto en Etiopía.</p>
+        </li>
+        <li>
+          <span class="year">Siglo XV</span>
+          <p>En los monasterios sufíes de Yemen se cultiva café y se bebe para mantenerse despierto durante las oraciones nocturnas.</p>
+        </li>
+        <li>
+          <span class="year">1554</span>
+          <p>Abren las primeras cafeterías de Constantinopla. Se convierten en lugares de conversación, música y ajedrez.</p>
+        </li>
+        <li>
+          <span class="year">1650</span>
+          <p>Llega a Inglaterra la primera cafetería, en Oxford. En poco tiempo, Europa entera tiene las suyas.</p>
+        </li>
+        <li>
+          <span class="year">1720</span>
+          <p>Una planta de café cruza el Atlántico hacia el Caribe y, desde allí, se expande por América Latina.</p>
+        </li>
+        <li>
+          <span class="year">Hoy</span>
+          <p>Se beben más de dos mil millones de tazas al día. Brasil, Vietnam y Colombia lideran la producción.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="preparar">
+      <h2>Cuatro formas de prepararlo</h2>
+      <div class="methods">
+        <article>
+          <h3>Espresso</h3>
+          <p>Agua a presión a través de café molido fino. Rápido, intenso y con crema.</p>
+        </article>
+        <article>
+          <h3>Filtrado</h3>
+          <p>El agua cae por gravedad sobre café de molienda media. Resulta limpio y aromático.</p>
+        </article>
+        <article>
+          <h3>Prensa francesa</h3>
+          <p>Inmersión de cuatro minutos con molienda gruesa. Más cuerpo y más textura.</p>
+        </article>
+        <article>
+          <h3>Moka</h3>
+          <p>El vapor empuja el agua hacia arriba. Fuerte, como un espresso casero.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Un sitio sencillo sobre el café. Tres archivos: HTML, CSS y JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

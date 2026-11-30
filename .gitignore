@@ -1,0 +1,8 @@
+# PortafolioYani - Archivo Digital
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Carpetas de referencia (fuentes de estilo ignoradas)
+PortafolioYani/image-inspired-style-shifter-main/
+PortafolioYani/stitch_brutalist_digital_archive_portfolio/

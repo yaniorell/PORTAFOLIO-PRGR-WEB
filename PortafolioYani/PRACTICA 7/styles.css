@@ -1,0 +1,78 @@
+/*  SECCIÓN 1: COLOR*/
+
+.titulo-color {
+    color: blue;
+    text-align: center;
+}
+
+.parrafo-color {
+    color: #333333;
+}
+
+.parrafo-color span {
+    color: rgb(200, 0, 0);
+    font-weight: bold;
+}
+
+.caja-color {
+    background-color: rgb(230, 230, 230);
+    border: 2px solid black;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+}
+
+.boton-color {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+
+/* SECCIÓN 2: TIPOGRAFÍA*/
+
+.titulo-tipografia {
+    font-family: Arial;
+    font-size: 30px;
+    text-align: center;
+}
+
+.subtitulo-tipografia {
+    font-family: Arial;
+    font-size: 22px;
+    text-align: center;
+}
+
+.parrafo-tipografia {
+    font-family: Verdana;
+    font-size: 18px;
+}
+
+.texto-pequeno {
+    font-size: 12px;
+}
+
+.texto-grande {
+    font-size: 26px;
+}
+
+
+/*  SECCIÓN 3: ICONOGRAFÍA*/
+
+.titulo-iconos {
+    text-align: center;
+    color: #333333;
+}
+
+.lista-iconos {
+    width: 200px;
+    margin: 0 auto;
+}
+
+.lista-iconos li {
+    font-size: 20px;
+    padding: 5px;
+}
+
