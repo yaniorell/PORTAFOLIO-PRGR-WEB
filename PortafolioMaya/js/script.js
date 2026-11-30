@@ -66,3 +66,60 @@ window.addEventListener("scroll", () => {
     });
 
 });
+// ABRIR FOTOGRAFÍA
+function abrirFoto() {
+    document.getElementById("visorFoto").classList.add("activo");
+}
+
+// CERRAR FOTOGRAFÍA
+function cerrarFoto() {
+    document.getElementById("visorFoto").classList.remove("activo");
+}
+
+// CERRAR CON LA TECLA ESC
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        cerrarFoto();
+    }
+});
+
+// =================================
+// BUSCADOR DE PRIMEROS PROYECTOS
+// =================================
+
+const buscadorPrimeros = document.getElementById("buscarProyecto");
+
+if (buscadorPrimeros) {
+
+    const tarjetasPrimeros = document.querySelectorAll(".elemento-proyecto");
+    const mensajeVacio = document.getElementById("mensajeVacio");
+
+    buscadorPrimeros.addEventListener("input", function () {
+
+        const texto = buscadorPrimeros.value.toLowerCase();
+
+        let encontrados = 0;
+
+        tarjetasPrimeros.forEach(function (tarjeta) {
+
+            const contenido = tarjeta.textContent.toLowerCase();
+
+            if (contenido.includes(texto)) {
+
+                tarjeta.style.display = "";
+
+                encontrados++;
+
+            } else {
+
+                tarjeta.style.display = "none";
+
+            }
+
+        });
+
+        mensajeVacio.hidden = encontrados !== 0;
+
+    });
+
+}

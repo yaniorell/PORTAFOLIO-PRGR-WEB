@@ -1,0 +1,16 @@
+[href]{
+    background-color: #f0f0f0;
+    color:beige;
+}
+h3{
+    color:brown;
+    background-color:lightblue;
+}
+p{
+    color:rgb(107, 0, 128);
+    background-color:lightyellow;
+    font-family:Arial, sans-serif;
+    font-size: 16px;
+    font-style:italic;
+    font-weight:bold;
+}

@@ -14,17 +14,49 @@
     
     <!-- Estilos propios -->
     <link rel="stylesheet" href="css/estilos.css">
+    <!-- FOTOGRAFÍA AMPLIADA -->
+<!-- FOTOGRAFÍA AMPLIADA -->
+<div id="visorFoto" class="visor-foto" onclick="cerrarFoto()">
+
+    <!-- PLANTAS TROPICALES -->
+    <div class="decoracion-tropical"></div>
+
+    <!-- BOTÓN CERRAR -->
+    <button class="cerrar-foto" onclick="cerrarFoto()">
+        &times;
+    </button>
+
+    <!-- FOTOGRAFÍA -->
+    <img src="img/mi-foto.jpg"
+         alt="Fotografía ampliada"
+         class="foto-ampliada"
+         onclick="event.stopPropagation()">
+
+</div>
 </head>
 
 <body>
+
 
     <!-- NAVEGACIÓN -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
 
-            <a class="navbar-brand" href="#inicio">
-                MAYA <span>VON VACANO</span>
-            </a>
+          <div class="navbar-brand d-flex align-items-center">
+
+    <button class="foto-perfil-btn"
+        type="button"
+        onclick="abrirFoto()"
+        aria-label="Ampliar fotografía">
+
+        <img src="img/mi-foto.jpg" alt="Fotografía de Maya">
+    </button>
+
+    <a href="#inicio" class="nombre-marca">
+        MAYA <span>VON VACANO</span>
+    </a>
+
+</div>
 
             <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
@@ -348,7 +380,27 @@
                     </article>
 
                 </div>
+ <!-- PRIMEROS PROYECTOS -->
+<div class="col-lg-12 col-md-8 mb-6">
+    <div class="card tarjeta-primeros h-100">
+        <div class="card-body">
+            <div class="card-body text-center"> 
+            <span class="numero-primeros">PEQUEÑOS PROYECTOS</span>
 
+            <h3>Primeros proyectos</h3>
+
+            <p>
+                Una recopilación de mis primeros ejercicios realizados
+                durante el aprendizaje de HTML.
+            </p>
+
+            <a href="Trabajos/Primeros trabajos/index.html"class="btn-primeros">
+             Primeros trabajos
+            </a>
+        </div>
+        </div>
+    </div>
+</div>
             </div>
 
         </div>

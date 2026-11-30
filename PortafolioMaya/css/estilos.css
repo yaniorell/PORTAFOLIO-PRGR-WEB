@@ -626,3 +626,398 @@ section {
     }
 
 }
+/* FOTO JUNTO AL NOMBRE */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.foto-perfil-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid #c9ad72;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+    transition: transform 0.3s ease;
+}
+
+.foto-perfil-btn:hover {
+    transform: scale(1.12);
+}
+
+.foto-perfil-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nombre-marca {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nombre-marca span {
+    color: #c9ad72;
+}
+
+/* VISOR DE FOTOGRAFÍA */
+.visor-foto {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.visor-foto.activo {
+    display: flex;
+}
+
+.visor-foto img {
+    max-width: 85%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 3px solid #c9ad72;
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(201, 173, 114, 0.3);
+}
+
+.cerrar-foto {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+/* DECORACIÓN TROPICAL */
+
+.decoracion-tropical {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 260px;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.decoracion-tropical img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    animation: brisaTropical 6s ease-in-out infinite alternate;
+}
+
+@keyframes brisaTropical {
+    from {
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        transform: scale(1.025) translateY(-5px);
+    }
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 768px) {
+    .decoracion-tropical {
+        height: 150px;
+    }
+}
+
+/* ==========================================
+   SECCIÓN PRIMEROS TRABAJOS
+========================================== */
+
+.primeros-hero {
+    background-color: var(--negro);
+    color: white;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.primeros-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.marca-primeros {
+    color: var(--dorado-claro);
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn-volver {
+    display: inline-block;
+    color: white;
+    border: 1px solid var(--dorado);
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-volver:hover {
+    background-color: var(--dorado);
+    color: white;
+}
+
+.primeros-presentacion {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 90px 20px;
+    animation: aparecerPrimeros 1s ease;
+}
+
+.primeros-presentacion h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: normal;
+    color: white;
+    margin: 25px 0;
+}
+
+.primeros-presentacion p {
+    color: #c4c4c4;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 700px;
+    margin: auto;
+}
+
+.btn-explorar {
+    display: inline-block;
+    background-color: var(--dorado);
+    color: white;
+    border: 1px solid var(--dorado);
+    padding: 14px 30px;
+    border-radius: 0;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-explorar:hover {
+    background-color: transparent;
+    color: var(--dorado-claro);
+    border-color: var(--dorado-claro);
+}
+
+/* INTRODUCCIÓN */
+
+.primeros-intro {
+    max-width: 800px;
+    margin: auto;
+    padding: 85px 20px 55px;
+    text-align: center;
+}
+
+.subtitulo-primeros {
+    color: var(--dorado);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.primeros-intro h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 45px);
+    color: var(--negro);
+    margin: 20px 0;
+}
+
+.primeros-intro > p {
+    color: var(--texto);
+    line-height: 1.9;
+}
+
+.total-proyectos {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* COLECCIÓN */
+
+.primeros-coleccion {
+    padding: 30px 0 100px;
+}
+
+/* BUSCADOR */
+
+.primeros-buscador {
+    padding: 14px 20px;
+    border-radius: 0;
+    border: 1px solid #dddddd;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+.primeros-buscador:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 0.2rem rgba(184, 149, 85, 0.15);
+}
+
+/* TARJETAS */
+
+.tarjeta-primeros {
+    height: 100%;
+    border: 1px solid #eeeeee;
+    border-radius: 0;
+    padding: 15px;
+    background-color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: 0.3s ease;
+}
+
+.tarjeta-primeros:hover {
+    transform: translateY(-8px);
+    border-color: var(--dorado);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.numero-primeros {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    color: var(--dorado-claro);
+    padding: 10px 20px;
+}
+
+.etiqueta-html {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--dorado);
+    font-weight: bold;
+}
+
+.tarjeta-primeros h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: var(--negro);
+    margin: 20px 0;
+}
+
+.tarjeta-primeros p {
+    font-size: 14px;
+    color: var(--texto);
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+/* BOTONES DE TRABAJOS */
+
+.btn-primeros {
+    display: inline-block;
+    background-color: var(--negro);
+    color: white;
+    border: 1px solid var(--negro);
+    border-radius: 0;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-primeros:hover {
+    background-color: var(--dorado);
+    color: white;
+    border-color: var(--dorado);
+}
+
+/* PIE DE PÁGINA */
+
+.primeros-footer {
+    background-color: #101010;
+    color: #aaaaaa;
+    padding: 30px 15px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.primeros-footer p {
+    margin: 5px 0;
+    color: #aaaaaa;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecerPrimeros {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .primeros-hero {
+        min-height: 90vh;
+    }
+
+    .primeros-presentacion {
+        padding: 65px 15px;
+    }
+
+    .primeros-presentacion h1 {
+        font-size: 40px;
+    }
+
+    .primeros-presentacion p {
+        font-size: 15px;
+    }
+
+    .primeros-intro {
+        padding: 60px 15px 40px;
+    }
+
+    .primeros-intro h2 {
+        font-size: 30px;
+    }
+
+    .tarjeta-primeros p {
+        min-height: auto;
+    }
+
+}
