@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f0f12">
+  <meta name="description" content="Portafolio académico de Yanine con los 18 trabajos de Programación Web I.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Yanine — Portafolio · Programación Web I</title>
+
+  <!-- Favicon SVG en línea -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f0f12'/><path d='M5 9h8l2 3h12v11H5z' fill='none' stroke='%23a8e890' stroke-width='2.2' stroke-linejoin='round'/></svg>">
+
+  <!-- =============================================================
+       RECURSOS EXTERNOS (Google Fonts — reemplazar por archivos locales si es necesario)
+       ============================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Jersey+10&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+  <!-- FIN RECURSOS EXTERNOS -->
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Pantalla de carga -->
+  <div id="loading-overlay" class="hidden" aria-hidden="true">
+    <div class="loading-content" role="status" aria-label="Cargando portafolio">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <div class="loading-text">CARGANDO ARCHIVO...</div>
+    </div>
+  </div>
+
+  <!-- Enlace futuro de regreso a la portada principal (../index.html) — pendiente de habilitar -->
+
+  <!-- =============================================================
+       BARRA DE NAVEGACIÓN
+       ============================================================= -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <a href="#intro" class="navbar-brand">PORTAFOLIO.YANI</a>
+
+      <nav id="navbar-nav" class="navbar-nav" aria-label="Navegación principal">
+        <a href="#intro">inicio</a>
+        <a href="#about">sobre mí</a>
+        <a href="#archive">archivo</a>
+        <a href="#toolkit">herramientas</a>
+        <a href="#log">bitácora</a>
+        <a href="#contact">contacto</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <span class="online-status navbar-status" aria-hidden="true">● [ESTADO: EN LÍNEA]</span>
+        <button id="nav-toggle" type="button" class="navbar-toggle" aria-expanded="false" aria-controls="navbar-nav" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =============================================================
+       CONTENIDO PRINCIPAL
+       ============================================================= -->
+  <main class="container" role="main">
+
+    <!-- SECCIÓN INTRO / PORTADA -->
+    <section id="intro" class="hero" aria-labelledby="intro-title">
+      <div class="hero-meta-top">
+        <span>ID: PW1-2026-YNN</span>
+        <span>Programación Web I</span>
+        <span>2do Semestre</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-kicker">Portafolio de Yanine</p>
+        <h1 id="intro-title" class="archive-title">
+          <span class="glitch">PORTAFOLIO</span>
+          <span class="text-chrome">YANINE</span>
+        </h1>
+        <p class="hero-desc">
+          18 trabajos del semestre, documentados como un archivo técnico experimental.
+        </p>
+        <div class="hero-ctas">
+          <a href="#archive" class="btn btn-solid">Explorar archivo</a>
+          <a href="#about" class="btn btn-outline">Sobre mí</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-counter">
+          <span class="pixel">18</span>
+          <span class="meta">PROYECTOS</span>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <img src="img/cato3.png" alt="Cato" class="hero-photo" loading="lazy">
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue">▼ desplázate para explorar</a>
+    </section>
+
+    <!-- SECCIÓN SOBRE MÍ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-title-block reveal">
+        <h2 id="about-title"><span class="text-secondary" aria-hidden="true">&gt;</span> SOBRE MÍ</h2>
+        <p class="kicker">01 · perfil</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <div class="about-photo-wrapper">
+            <div class="about-photo-frame">
+              <img src="img/WhatsApp Image 2026-11-29 at 22.39.24.jpeg" alt="Foto de Yanine" class="about-photo" loading="lazy">
+              <div class="photo-frame-corner tl"></div>
+              <div class="photo-frame-corner tr"></div>
+              <div class="photo-frame-corner bl"></div>
+              <div class="photo-frame-corner br"></div>
+              <div class="photo-scanlines"></div>
+            </div>
+          </div>
+          <dl class="panel about-data">
+            <div class="about-dl-row">
+              <dt class="about-dt">NOMBRE</dt>
+              <dd class="about-dd">Yanine</dd>
+            </div>
+            <div class="about-dl-row">
+              <dt class="about-dt">MATERIA</dt>
+              <dd class="about-dd">Programación Web I</dd>
+            </div>
+            <div class="about-dl-row about-dl-row-last">
+              <dt class="about-dt">CARRERA</dt>
+              <dd class="about-dd">Ing. de Sistemas Informáticos</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about-learnings-col reveal" style="transition-delay: 0.2s;">
+          <p class="tag about-tag">Qué aprendí</p>
+          <ul id="about-learnings" class="about-learnings-grid" aria-label="Aprendizajes por etapa">
+            <!-- Generado por JS -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="separator" aria-hidden="true"></div>
+
+    <!-- SECCIÓN ARCHIVO DE PROYECTOS -->
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="section-title-block reveal">
+        <h2 id="archive-title"><span class="text-secondary" aria-hidden="true">&gt;</span> ARCHIVO DE PROYECTOS</h2>
+        <p id="archive-counter" class="kicker" aria-live="polite">02 · 18 PROYECTOS</p>
+      </div>
+
+      <h3 class="reveal archive-subtitle">Destacados</h3>
+
+      <ul id="featured-projects" class="projects-featured" aria-label="Proyectos destacados">
+        <!-- Generado por JS -->
+      </ul>
+      <p id="featured-empty" class="empty-state panel hidden" aria-live="polite"></p>
+
+      <!-- Filtros por etapa -->
+      <div class="filters reveal" role="group" aria-label="Filtrar proyectos por etapa" style="transition-delay: 0.1s;">
+        <button type="button" class="filter-btn active" data-stage="TODAS" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-stage="01 INVESTIGACIÓN" aria-pressed="false">01 INVESTIGACIÓN</button>
+        <button type="button" class="filter-btn" data-stage="02 HTML" aria-pressed="false">02 HTML</button>
+        <button type="button" class="filter-btn" data-stage="03 CSS" aria-pressed="false">03 CSS</button>
+        <button type="button" class="filter-btn" data-stage="04 SITIO MULTIPÁGINA" aria-pressed="false">04 MULTIPÁGINA</button>
+        <button type="button" class="filter-btn" data-stage="05 BOOTSTRAP" aria-pressed="false">05 BOOTSTRAP</button>
+        <button type="button" class="filter-btn" data-stage="06 JAVASCRIPT" aria-pressed="false">06 JAVASCRIPT</button>
+      </div>
+
+      <h3 class="reveal archive-subtitle archive-subtitle-list">Lista de proyectos</h3>
+
+      <ol id="tracklist" class="tracklist reveal" aria-label="Lista completa de proyectos" style="transition-delay: 0.2s;">
+        <!-- Generado por JS -->
+      </ol>
+
+      <!-- Panel de detalle -->
+      <article id="detail-panel" class="detail-panel panel hidden" aria-live="polite" aria-label="Detalle del proyecto" tabindex="-1">
+        <!-- Generado por JS al seleccionar un proyecto -->
+      </article>
+    </section>
+
+    <div class="separator" aria-hidden="true"></div>
+
+    <!-- SECCIÓN HERRAMIENTAS -->
+    <section id="toolkit" aria-labelledby="toolkit-title">
+      <div class="section-title-block reveal">
+        <h2 id="toolkit-title"><span class="text-secondary" aria-hidden="true">&gt;</span> HERRAMIENTAS</h2>
+        <p class="kicker">03 · tecnologías</p>
+      </div>
+
+      <div id="toolkit-grid" class="toolkit-grid">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+
+    <div class="separator" aria-hidden="true"></div>
+
+    <!-- SECCIÓN BITÁCORA DE APRENDIZAJE -->
+    <section id="log" aria-labelledby="log-title">
+      <div class="section-title-block reveal">
+        <h2 id="log-title"><span class="text-secondary" aria-hidden="true">&gt;</span> BITÁCORA DE APRENDIZAJE</h2>
+        <p class="kicker">04 · registros</p>
+      </div>
+
+      <div id="learning-log" class="learning-log">
+        <!-- Generado por JS -->
+      </div>
+    </section>
+
+    <div class="separator" aria-hidden="true"></div>
+
+    <!-- SECCIÓN CONTACTO / CIERRE -->
+    <section id="contact" class="contact-section reveal" aria-labelledby="contact-title">
+      <p class="contact-kicker">05 · CONTACTO</p>
+      <h2 id="contact-title" class="contact-title">
+        <span class="glitch">FIN DEL ARCHIVO</span>
+      </h2>
+
+      <div class="contact-info">
+        <p>Correo: <a href="mailto:yaniorellcv@gmail.com" class="mint-block">yaniorellcv@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/yaniorell" target="_blank" rel="noopener noreferrer" class="mint-block">github.com/yaniorell</a></p>
+        <p class="status">ESTADO DEL SISTEMA: PORTAFOLIO COMPLETO</p>
+      </div>
+
+      <p class="contact-copyright">© 2026 Yanine · Programación Web I · PORTAFOLIO-PRGR-WEB</p>
+    </section>
+
+  </main>
+
+  <!-- Botón volver arriba -->
+  <button id="back-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Datos de proyectos y lógica principal -->
+  <script src="datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
