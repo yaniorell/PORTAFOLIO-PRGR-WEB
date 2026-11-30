@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pachamama - Tradiciones Andinas</title>
+
+    <style>
+        :root {
+            --aguayo-fondo: #FDFBF7;      
+            --aguayo-rojo: #A31D1D;       
+            --aguayo-azul: #1B3B6F;       
+            --aguayo-verde: #1E5128;      
+            --aguayo-amarillo: #D68C45;   
+            --aguayo-fucsia: #8A1C52;     
+            --aguayo-texto: #2C2C2C;      
+        }
+
+        body {
+            background-color: var(--aguayo-fondo);
+            color: var(--aguayo-texto);
+            font-family: sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.8;
+        }
+
+        .contenedor {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            padding: 40px;
+            border-top: 8px solid var(--aguayo-rojo);
+            border-bottom: 8px solid var(--aguayo-azul);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--aguayo-amarillo);
+            padding-bottom: 25px;
+        }
+
+        h1, h2 {
+            font-family: serif;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--aguayo-rojo);
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            font-size: 1.2rem;
+            color: var(--aguayo-azul);
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .seccion {
+            margin-bottom: 45px;
+        }
+
+        .seccion:nth-of-type(1) h2 {
+            color: var(--aguayo-verde);
+            border-left: 6px solid var(--aguayo-verde);
+            padding-left: 12px;
+        }
+
+        .seccion:nth-of-type(2) h2 {
+            color: var(--aguayo-amarillo);
+            border-left: 6px solid var(--aguayo-amarillo);
+            padding-left: 12px;
+        }
+
+        .seccion:nth-of-type(3) h2 {
+            color: var(--aguayo-fucsia);
+            border-left: 6px solid var(--aguayo-fucsia);
+            padding-left: 12px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--aguayo-texto);
+        }
+
+        .seccion:nth-of-type(1) p {
+            color: #2F3E46;
+        }
+
+        .seccion:nth-of-type(2) p {
+            color: #3D2C1E;
+        }
+
+        .seccion:nth-of-type(3) p {
+            color: #3A1F2D;
+        }
+
+        .imagen-ritual {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-top: 15px;
+            border: 4px solid var(--aguayo-fondo);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <header>
+            <h1>La Pachamama</h1>
+            <p class="subtitulo">Veneración, rituales y cosmovisión en los Andes</p>
+        </header>
+
+        <section class="seccion">
+            <h2>Cosmovisión y Respeto a la Tierra</h2>
+            <p>La Pachamama representa a la Madre Tierra, una deidad fundamental en los pueblos originarios de la región andina. Es la encargada de propiciar la fertilidad, cuidar las cosechas y sostener la vida en comunión con los seres humanos.</p>
+        </section>
+
+        <section class="seccion">
+            <h2>El Pago a la Tierra</h2>
+            <p>Las ceremonias de ofrenda son rituales de reciprocidad donde las comunidades devuelven a la tierra los frutos recibidos mediante elementos sagrados como hojas de coca, semillas y elementos locales.</p>
+            <img class="imagen-ritual" src="https://tse1.mm.bing.net/th/id/OIP.IJ7hI1o9FFcP8klDRHeRxQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ritual de ofrenda a la Pachamama">
+        </section>
+
+        <section class="seccion">
+            <h2>Ceremonias y Reuniones Comunitarias</h2>
+            <p>Durante agosto y en fechas clave del calendario agrícola, los pobladores se reúnen en espacios comunitarios para realizar rituales colectivos que buscan la armonía, el bienestar y la abundancia para el nuevo ciclo.</p>
+            <img class="imagen-ritual" src="https://tse3.mm.bing.net/th/id/OIP.m_pGR9670bWLZbOep_Ff-QHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ceremonia comunitaria andina">
+        </section>
+
+    </div>
+
+</body>
+</html>
