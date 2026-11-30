@@ -1,80 +1,462 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de Maya von Vacano — Desarrollo Web I, 2.º semestre">
-  <meta name="theme-color" content="#0f0f12">
-  <title>Maya von Vacano — Portafolio · Programación Web I</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- =============================================================
-       RECURSOS EXTERNOS (Google Fonts)
-       ========================================================================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
-  <!-- FIN RECURSOS EXTERNOS -->
+    <title>Portafolio | Maya Von Vacano</title>
 
-  <link rel="stylesheet" href="../css/portada.css">
-  <style>
-    /* Estilos mínimos para la página de Maya (placeholder) */
-    .portada-maya {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      text-align: center;
-      background: var(--background);
-      color: var(--foreground);
-      font-family: var(--font-body);
-    }
-    .portada-maya__titulo {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 8vw, 4rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--gradient-chrome);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 1rem;
-    }
-    .portada-maya__subtitulo {
-      font-family: var(--font-mono);
-      color: var(--muted-foreground);
-      margin-bottom: 2rem;
-    }
-    .portada-maya__volver {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border: 2px solid var(--primary);
-      border-radius: 4px;
-      color: var(--primary);
-      font-family: var(--font-mono);
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 300ms, color 300ms;
-    }
-    .portada-maya__volver:hover {
-      background: var(--primary);
-      color: var(--primary-foreground);
-    }
-  </style>
+    <!-- Bootstrap local -->
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
+
+    <!-- Iconos de Bootstrap mediante texto y CSS propio -->
+    
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- FOTOGRAFÍA AMPLIADA -->
+<!-- FOTOGRAFÍA AMPLIADA -->
+<div id="visorFoto" class="visor-foto" onclick="cerrarFoto()">
+
+    <!-- PLANTAS TROPICALES -->
+    <div class="decoracion-tropical"></div>
+
+    <!-- BOTÓN CERRAR -->
+    <button class="cerrar-foto" onclick="cerrarFoto()">
+        &times;
+    </button>
+
+    <!-- FOTOGRAFÍA -->
+    <img src="img/mi-foto.jpg"
+         alt="Fotografía ampliada"
+         class="foto-ampliada"
+         onclick="event.stopPropagation()">
+
+</div>
 </head>
 <body>
-  <main class="portada-maya" role="main">
-    <h1 class="portada-maya__titulo">MAYA VON VACANO</h1>
-    <p class="portada-maya__subtitulo">Portafolio en construcción · Desarrollo Web I · 2.º semestre</p>
-    <a href="../index.html" class="portada-maya__volver">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-      Volver a la portada grupal
+
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+
+          <div class="navbar-brand d-flex align-items-center">
+
+    <button class="foto-perfil-btn"
+        type="button"
+        onclick="abrirFoto()"
+        aria-label="Ampliar fotografía">
+
+        <img src="img/mi-foto.jpg" alt="Fotografía de Maya">
+    </button>
+
+    <a href="#inicio" class="nombre-marca">
+        MAYA <span>VON VACANO</span>
     </a>
-  </main>
+
+</div>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre-mi">Sobre mí</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#habilidades">Habilidades</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proyectos">Proyectos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- INICIO -->
+    <header id="inicio" class="hero">
+
+        <div class="container">
+
+            <p class="hero-subtitle">PORTAFOLIO ACADÉMICO</p>
+
+            <h1>
+                Maya von Vacano
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <h2>Estudiante de Ingeniería de Sistemas</h2>
+
+            <p class="hero-description">
+                Bienvenido a mi portafolio académico.
+                Aquí encontrarás una recopilación de mis trabajos,
+                actividades y proyectos desarrollados durante
+                mi formación en Programación Web.
+            </p>
+
+            <a href="#proyectos" class="btn btn-gold">
+                Explorar mis proyectos
+            </a>
+
+        </div>
+
+        <div class="hero-number">01</div>
+
+    </header>
+
+
+    <!-- SOBRE MI -->
+    <section id="sobre-mi" class="section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>01 / PRESENTACIÓN</span>
+                <h2>Sobre mí</h2>
+            </div>
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <h3 class="about-title">
+                        Aprender, crear y desarrollar.
+                    </h3>
+
+                    <p class="about-text">
+                        Soy estudiante de Ingeniería de Sistemas
+                        en Univalle. Este espacio representa una
+                        recopilación de mi proceso de aprendizaje
+                        en el área de desarrollo web.
+                    </p>
+
+                    <p class="about-text">
+                        A través de diferentes actividades prácticas
+                        he trabajado en la creación de páginas web,
+                        utilizando herramientas y tecnologías que
+                        permiten desarrollar sitios estructurados,
+                        visuales e interactivos.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="about-card">
+
+                        <span class="card-number">01</span>
+
+                        <h4>Mi formación</h4>
+
+                        <p>
+                            Ingeniería de Sistemas
+                        </p>
+
+                        <div class="small-gold-line"></div>
+
+                        <h4>Asignatura</h4>
+
+                        <p>
+                            Programación Web
+                        </p>
+
+                        <div class="small-gold-line"></div>
+
+                        <h4>Institución</h4>
+
+                        <p>
+                            Univalle
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="skills-section section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>02 / CONOCIMIENTOS</span>
+                <h2>Mis habilidades</h2>
+            </div>
+
+            <p class="section-intro">
+                Tecnologías y herramientas utilizadas durante
+                el desarrollo de mis actividades académicas.
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <span class="skill-number">01</span>
+                        <h3>HTML</h3>
+                        <p>
+                            Estructuración y organización
+                            del contenido de páginas web.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <span class="skill-number">02</span>
+                        <h3>CSS</h3>
+                        <p>
+                            Diseño visual, estilos,
+                            distribución y presentación web.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <span class="skill-number">03</span>
+                        <h3>JavaScript</h3>
+                        <p>
+                            Interactividad y funcionalidades
+                            para páginas web.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>03 / TRABAJOS REALIZADOS</span>
+                <h2>Mis proyectos</h2>
+            </div>
+
+            <p class="section-intro">
+                Una selección de los trabajos desarrollados
+                durante mi formación académica.
+            </p>
+
+            <div class="row g-4">
+
+                <!-- PROYECTO 1 -->
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="img/mundo-lagartija.png"
+                                alt="Proyecto Mundo Lagartija">
+                            <span class="project-category">HTML</span>
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-index">PROYECTO 01</span>
+
+                            <h3>Mundo Lagartija</h3>
+
+                            <p>
+                                Página web dedicada al mundo de las
+                                lagartijas, con información y contenido
+                                visual sobre estos animales.
+                            </p>
+
+                            <a href="Trabajos/Trabajo01-html/Mundo_lagartija/paginaweb.html"
+                                target="_blank"
+                                class="project-link">
+                                Ver proyecto <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- PROYECTO 2 -->
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="img/pachamama.png"
+                                alt="Proyecto Pachamama">
+                            <span class="project-category">HTML</span>
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-index">PROYECTO 02</span>
+
+                            <h3>La Pachamama</h3>
+
+                            <p>
+                                Página informativa sobre la cosmovisión
+                                andina, la veneración a la Madre Tierra
+                                y sus tradiciones.
+                            </p>
+
+                            <a href="Trabajos/Trabajo02-css/Pachamama/apariencia.html"
+                                target="_blank"
+                                class="project-link">
+                                Ver proyecto <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- PROYECTO 3 -->
+                <div class="col-lg-4 col-md-6">
+
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="img/fantasma-web.png"
+                                alt="Proyecto El Fantasma Web">
+                            <span class="project-category">HTML / CSS / JS</span>
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-index">PROYECTO 03</span>
+
+                            <h3>El Fantasma Web</h3>
+
+                            <p>
+                                Sitio web temático dedicado a
+                                The Phantom of the Paradise,
+                                con diferentes secciones informativas.
+                            </p>
+
+                            <a href="Trabajos/Trabajo03-js/El%20fantasma%20web/index.html"
+                                target="_blank"
+                                class="project-link">
+                                Ver proyecto <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+ <!-- PRIMEROS PROYECTOS -->
+<div class="col-lg-12 col-md-8 mb-6">
+    <div class="card tarjeta-primeros h-100">
+        <div class="card-body">
+            <div class="card-body text-center"> 
+            <span class="numero-primeros">PEQUEÑOS PROYECTOS</span>
+
+            <h3>Primeros proyectos</h3>
+
+            <p>
+                Una recopilación de mis primeros ejercicios realizados
+                durante el aprendizaje de HTML.
+            </p>
+
+            <a href="Trabajos/Primeros trabajos/index.html"class="btn-primeros">
+             Primeros trabajos
+            </a>
+        </div>
+        </div>
+    </div>
+</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+<section id="contacto" class="contact-section section-padding">
+    <div class="container">
+
+        <span class="contact-label">CONTACTO</span>
+
+        <h2>Hablemos</h2>
+
+        <p>
+            Si deseas conocer más sobre mis proyectos o ponerte en contacto
+            conmigo, puedes escribirme a través de los siguientes medios.
+        </p>
+
+        <div class="contact-info">
+
+            <div class="contact-item">
+                <h4>Correo electrónico</h4>
+                <p>maya.vonvacano@gmail.com</p>
+            </div>
+
+            <div class="contact-item">
+                <h4>Teléfono / WhatsApp</h4>
+                <p>+591 76295664</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+    <!-- PIE DE PAGINA -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © <span id="year"></span> Maya Von Vacano.
+                Portafolio académico.
+            </p>
+
+            <p>Ingeniería de Sistemas | Univalle</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP -->
+    <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT PROPIO -->
+    <script src="js/script.js"></script>
+
 </body>
 </html>
